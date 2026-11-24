@@ -7,6 +7,7 @@
     <meta name="description" content="夜な夜な更新するアダルトまとめサイトです。5ch（PINKちゃんねる）のスレッドやエロ系ニュースを、AV・風俗・エロ漫画・同人・エロゲー・SM・フェチ・熟女・同性愛・レズ・体験談の8つのカテゴリに分けて毎日お届けします。18歳未満の方はご遠慮ください。" />
     <link rel="icon" href="data:," />
     <title>夜な夜な速報｜アダルトまとめサイト</title>
+    <link rel="alternate" type="application/rss+xml" title="夜な夜な速報 RSS（全カテゴリ）" href="/rss/index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -290,6 +291,15 @@
       .rel-card div { padding: 8px 11px 10px; font-size: 13px; font-weight: 700; line-height: 1.5; }
       .rel-card:hover div { color: var(--accent-ink); }
 
+      /* ---------- 共有ボタン ---------- */
+      .share-row { margin: 14px 0; }
+      .hatena-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: #00A4DE; color: #fff; font-weight: 700; font-size: 13px;
+        padding: 7px 14px; border-radius: 6px; text-decoration: none;
+      }
+      .hatena-btn img { display: block; }
+
       /* ---------- フッター ---------- */
       footer { background: var(--head-bg); color: var(--ink-2); margin-top: 10px; border-top: 1px solid rgba(255, 63, 158, .25); }
       .foot-inner { padding: 26px 0 30px; font-size: 12.5px; }
@@ -452,6 +462,21 @@
               <h3>カテゴリ</h3>
               <ul class="side-cat" id="sideCats"></ul>
             </div>
+            <div class="widget">
+              <h3>RSS・月別アーカイブ</h3>
+              <ul class="link-list">
+                <li><a href="/rss/index.xml">RSS：全カテゴリ</a><span class="link-note">新着記事をフィードで受け取れます</span></li>
+                <li><a href="/rss/av.xml">RSS：AV</a></li>
+                <li><a href="/rss/manga.xml">RSS：エロ漫画・同人</a></li>
+                <li><a href="/rss/eroge.xml">RSS：エロゲー</a></li>
+                <li><a href="/rss/fuzoku.xml">RSS：風俗</a></li>
+                <li><a href="/rss/sm.xml">RSS：SM・フェチ</a></li>
+                <li><a href="/rss/jukujo.xml">RSS：熟女</a></li>
+                <li><a href="/rss/doseiai.xml">RSS：同性愛・レズ</a></li>
+                <li><a href="/rss/taiken.xml">RSS：体験談</a></li>
+              </ul>
+              <p class="about-text" style="margin-top:8px;"><a href="/archive/">月別アーカイブ：2026年11月（全10件）</a></p>
+            </div>
 
             <div class="widget">
               <h3>お勧めサイト（相互リンク）</h3>
@@ -533,6 +558,21 @@
               <h3>カテゴリ</h3>
               <ul class="side-cat" id="sideCats2"></ul>
             </div>
+            <div class="widget">
+              <h3>RSS・月別アーカイブ</h3>
+              <ul class="link-list">
+                <li><a href="/rss/index.xml">RSS：全カテゴリ</a><span class="link-note">新着記事をフィードで受け取れます</span></li>
+                <li><a href="/rss/av.xml">RSS：AV</a></li>
+                <li><a href="/rss/manga.xml">RSS：エロ漫画・同人</a></li>
+                <li><a href="/rss/eroge.xml">RSS：エロゲー</a></li>
+                <li><a href="/rss/fuzoku.xml">RSS：風俗</a></li>
+                <li><a href="/rss/sm.xml">RSS：SM・フェチ</a></li>
+                <li><a href="/rss/jukujo.xml">RSS：熟女</a></li>
+                <li><a href="/rss/doseiai.xml">RSS：同性愛・レズ</a></li>
+                <li><a href="/rss/taiken.xml">RSS：体験談</a></li>
+              </ul>
+              <p class="about-text" style="margin-top:8px;"><a href="/archive/">月別アーカイブ：2026年11月（全10件）</a></p>
+            </div>
           </aside>
         </div>
       </div>
@@ -552,6 +592,13 @@
           <span data-cat-link="jukujo">熟女</span>
           <span data-cat-link="doseiai">同性愛・レズ</span>
           <span data-cat-link="taiken">体験談</span>
+        </div>
+        <div class="share-row">
+          <a class="hatena-btn" href="https://b.hatena.ne.jp/entry/s/yonayona.x.fc2.com/" target="_blank" rel="noopener"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="はてなブックマーク" width="20" height="20" /> はてなブックマークで共有</a>
+        </div>
+        <div class="foot-links">
+          <a href="/rss/index.xml">RSS（全カテゴリ）</a>
+          <a href="/archive/">月別アーカイブ</a>
         </div>
         <p>© 2026 夜な夜な速報</p>
       </div>
@@ -990,6 +1037,7 @@ summary: "百合・レズ作品の魅力は、距離感と関係性の丁寧な�
         var a = byId(id);
         if (!a) return;
         state.articleId = id;
+        try { history.replaceState(null, "", "#article-" + id); } catch (e) {}
         var resHtml = a.comments.map(function (c, i) {
           var head = '<span class="res-num">' + (i + 1) + "</span>" +
             '<span class="res-name">' + (c.op ? "名無しさん＠スレ主" : "名無しさん＠夜の住人") + "</span>" +
@@ -1007,7 +1055,8 @@ summary: "百合・レズ作品の魅力は、距離感と関係性の丁寧な�
           '<div class="thread-info">出典（サンプル）：5ch <b>' + esc(a.board) + "</b>『" + esc(a.thread) +
           "』／実運用では元スレへのリンクをここに明記します。この記事はレイアウト確認用のサンプル記事です。実在のスレッドではありません。</div>" +
           resHtml +
-          '<div class="matome-box"><h3>まとめ</h3><p>' + esc(a.summary) + "</p></div>";
+          '<div class="matome-box"><h3>まとめ</h3><p>' + esc(a.summary) + "</p></div>" +
+          '<div class="share-row"><a class="hatena-btn" href="https://b.hatena.ne.jp/entry/s/yonayona.x.fc2.com/%23article-' + a.id + '" target="_blank" rel="noopener"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="はてなブックマーク" width="20" height="20" /> はてなブックマークで共有</a></div>';
         bindTags($("articleBox"));
         renderPn(a);
         renderRelated(a);
@@ -1055,6 +1104,7 @@ summary: "百合・レズ作品の魅力は、距離感と関係性の丁寧な�
         state.articleId = null;
         $("articleView").hidden = true;
         $("listView").hidden = false;
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
       }
       $("backBtn").addEventListener("click", function () {
         showList();
@@ -1117,6 +1167,8 @@ summary: "百合・レズ作品の魅力は、距離感と関係性の丁寧な�
         renderReferrers();
         renderFeed();
         renderList();
+        var m = /^#article-(\d+)$/.exec(location.hash);
+        if (m) { var art = byId(Number(m[1])); if (art) openArticle(art.id); }
       })();
     </script>
   </body>
