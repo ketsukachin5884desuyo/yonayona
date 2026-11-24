@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="夜な夜な更新するアダルトまとめサイトです。5ch（PINKちゃんねる）のスレッドやエロ系ニュースを、AV・風俗・エロ漫画・同人・エロゲー・SM・フェチ・熟女・同性愛・レズ・体験談の8つのカテゴリに分けて毎日お届けします。18歳未満の方はご遠慮ください。" />
+    <link rel="icon" href="data:," />
+    <title>夜な夜な速報｜アダルトまとめサイト</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        /* 配色：ColorFlare「Rainlit Arcade」パレット
+           深いプラムの夜にホットマゼンタのネオンが光る、雨上がりのネオン街の配色。
+           文字 #F0D0E8 × 背景 #3B1230 のコントラストは 11.3:1（WCAG AAA） */
+        --bg: #3B1230;          /* Nightly Voyager */
+        --bg-deep: #20081A;
+        --surface: #281021;     /* Inside */
+        --surface-2: #35172D;
+        --ink: #F0D0E8;         /* Poodle Pink */
+        --ink-2: #CE9CC0;
+        --line: #5A2B4D;
+        --accent: #FF3F9E;      /* Knockout Pink（ホットマゼンタ） */
+        --accent-ink: #FF6FB4;
+        --accent-soft: rgba(255, 63, 158, .13);
+        --gold: #C77CA6;        /* Cyclamen Red の明るめ（タグ・バッジ用） */
+        --name: #C77CA6;
+        --chip: #3D1A33;
+        --head-bg: #1C0716;
+        --head-ink: #F0D0E8;
+        --res-op: rgba(255, 63, 158, .08);
+        --ad-bg: #2E1226;
+        --on-accent: #2B0A1E;
+        --shadow: 0 2px 10px rgba(10, 2, 8, .45);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg-deep);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+        font-size: 15px;
+        line-height: 1.75;
+      }
+      /* 壁紙：雨に濡れた夜の街にネオンが反射する、うっすらとした光の滲み */
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        background:
+          radial-gradient(ellipse 55% 38% at 12% -4%, rgba(255, 63, 158, .22), transparent 62%),
+          radial-gradient(ellipse 46% 32% at 88% 2%, rgba(168, 90, 136, .20), transparent 60%),
+          radial-gradient(ellipse 60% 30% at 78% 108%, rgba(255, 63, 158, .12), transparent 65%),
+          radial-gradient(ellipse 50% 26% at 18% 104%, rgba(168, 90, 136, .15), transparent 62%),
+          repeating-linear-gradient(90deg, rgba(240, 208, 232, .014) 0 2px, transparent 2px 150px),
+          linear-gradient(180deg, #2A0B21 0%, #3B1230 34%, #33102A 68%, #260B20 100%);
+      }
+      ::selection { background: var(--accent); color: var(--on-accent); }
+      button, input { font: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      a { color: var(--accent-ink); }
+      img { display: block; max-width: 100%; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 14px; }
+
+      /* ---------- 年齢に関する注意文（文言のみ・ゲートなし） ---------- */
+      .notice-bar {
+        background: var(--accent-soft); color: var(--ink);
+        border-bottom: 1px solid var(--line);
+        font-size: 12.5px; text-align: center; padding: 7px 14px;
+      }
+      .notice-bar b { color: var(--accent-ink); }
+
+      /* ---------- ヘッダー ---------- */
+      .site-head {
+        background: var(--head-bg); color: var(--head-ink);
+        box-shadow: 0 1px 0 rgba(255, 63, 158, .35), 0 12px 36px rgba(255, 63, 158, .07);
+      }
+      .head-top {
+        display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        padding: 6px 0; font-size: 12px; color: var(--ink-2);
+        border-bottom: 1px solid rgba(240, 208, 232, .14);
+      }
+      .age-tag {
+        background: var(--accent); color: var(--on-accent); font-weight: 700;
+        padding: 1px 8px; border-radius: 4px; font-size: 11.5px; white-space: nowrap;
+      }
+      .head-main {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 16px 0 18px; flex-wrap: wrap;
+      }
+      .logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--head-ink); }
+      .logo-name { font-size: 30px; font-weight: 900; letter-spacing: .02em; line-height: 1.1; }
+      .logo-name .neon {
+        color: var(--accent);
+        text-shadow: 0 0 6px rgba(255, 63, 158, .85), 0 0 18px rgba(255, 63, 158, .5), 0 0 36px rgba(255, 63, 158, .3);
+      }
+      .logo-sub { font-size: 12px; color: var(--ink-2); }
+      .head-search { display: flex; gap: 6px; flex: 1 1 240px; max-width: 340px; }
+      .head-search input {
+        flex: 1; min-width: 0; border: 1px solid rgba(240, 208, 232, .3); border-radius: 6px;
+        background: rgba(240, 208, 232, .07); color: var(--head-ink); padding: 8px 10px;
+      }
+      .head-search input::placeholder { color: #B98AAB; }
+      .head-search button {
+        background: var(--accent); color: var(--on-accent); border: 0; border-radius: 6px;
+        padding: 8px 16px; font-weight: 700; cursor: pointer;
+      }
+
+      /* ---------- カテゴリナビ ---------- */
+      .catnav {
+        position: sticky; top: 0; z-index: 40;
+        background: var(--surface); border-bottom: 2px solid var(--accent);
+        box-shadow: var(--shadow);
+      }
+      .catnav-inner { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+      .catnav-inner::-webkit-scrollbar { display: none; }
+      .cat-btn {
+        border: 0; background: transparent; color: var(--ink);
+        padding: 10px 14px; font-weight: 700; font-size: 14.5px; cursor: pointer;
+        white-space: nowrap; border-bottom: 3px solid transparent; min-height: 44px;
+      }
+      .cat-btn:hover { color: var(--accent-ink); }
+      .cat-btn.active { color: var(--accent-ink); border-bottom-color: var(--accent); }
+
+      /* ---------- レイアウト ---------- */
+      .layout {
+        display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px;
+        padding: 20px 0 34px; align-items: start;
+      }
+      @media (max-width: 860px) {
+        .layout { grid-template-columns: minmax(0, 1fr); }
+      }
+
+      .section-title {
+        display: flex; align-items: center; gap: 9px;
+        font-size: 17px; font-weight: 900; margin: 0 0 12px;
+      }
+      .section-title::before {
+        content: ""; width: 10px; height: 10px; background: var(--accent); flex: none;
+        box-shadow: 0 0 8px rgba(255, 63, 158, .65);
+      }
+      .section-title .count { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+
+      /* ---------- 注目記事 ---------- */
+      .pickup {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+        overflow: hidden; box-shadow: var(--shadow); margin-bottom: 20px; cursor: pointer;
+      }
+      .pickup img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+      .pickup-body { padding: 14px 18px 16px; }
+      .pickup-body h2 { font-size: 20px; line-height: 1.5; margin: 6px 0 6px; font-weight: 900; }
+      .pickup:hover h2 { color: var(--accent-ink); }
+      .pickup-body p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+
+      /* ---------- 記事一覧 ---------- */
+      .post-list { display: grid; gap: 12px; }
+      .post {
+        display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 8px; padding: 12px; box-shadow: var(--shadow); cursor: pointer;
+      }
+      .post:hover { border-color: var(--accent); }
+      .post-thumb { flex: none; width: 168px; }
+      .post-thumb img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 5px; }
+      .post-body { min-width: 0; flex: 1; }
+      .post-body h3 { font-size: 16.5px; line-height: 1.55; margin: 4px 0 4px; font-weight: 700; }
+      .post:hover h3 { color: var(--accent-ink); }
+      .post-excerpt {
+        color: var(--ink-2); font-size: 13px; margin: 0;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
+      .cat-chip {
+        background: var(--chip); color: var(--ink); font-weight: 700;
+        padding: 1px 8px; border-radius: 4px; font-size: 11.5px;
+      }
+      .cat-chip.hot { background: var(--accent); color: var(--on-accent); }
+      .sample-tag {
+        border: 1px solid var(--gold); color: var(--gold); font-weight: 700;
+        padding: 0 6px; border-radius: 4px; font-size: 11px;
+      }
+      .stats { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+      .stats b { color: var(--ink); font-weight: 700; }
+      @media (max-width: 560px) {
+        .post-thumb { width: 118px; }
+        .post-body h3 { font-size: 15px; }
+        .post-excerpt { display: none; }
+        .pickup img { aspect-ratio: 16 / 9; }
+        .pickup-body h2 { font-size: 17.5px; }
+        .logo-name { font-size: 25px; }
+      }
+      .empty-msg {
+        background: var(--surface); border: 1px dashed var(--line); border-radius: 8px;
+        padding: 26px 18px; text-align: center; color: var(--ink-2);
+      }
+      .more-btn {
+        display: block; width: 100%; margin-top: 14px; padding: 13px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+        font-weight: 700; cursor: pointer; color: var(--ink); min-height: 48px;
+      }
+      .more-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+      /* ---------- 広告枠 ---------- */
+      .ad-slot {
+        background: var(--ad-bg); border: 1.5px dashed var(--ink-2); border-radius: 6px;
+        color: var(--ink-2); text-align: center; padding: 20px 12px; margin: 18px 0;
+      }
+      .ad-slot .ad-label { font-size: 10.5px; letter-spacing: .25em; font-weight: 700; }
+      .ad-slot .ad-size { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+      .ad-slot p { margin: 2px 0 0; font-size: 11.5px; }
+
+      /* ---------- サイドバー ---------- */
+      .sidebar { display: grid; gap: 20px; }
+      .widget { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; box-shadow: var(--shadow); }
+      .widget h3 {
+        font-size: 15px; font-weight: 900; margin: 0 0 10px; padding-bottom: 8px;
+        border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px;
+      }
+      .widget h3::before { content: ""; width: 8px; height: 8px; background: var(--accent); flex: none; box-shadow: 0 0 7px rgba(255, 63, 158, .6); }
+      .rank-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .rank-list li { display: flex; gap: 10px; cursor: pointer; align-items: flex-start; }
+      .rank-num {
+        flex: none; width: 22px; height: 22px; border-radius: 4px; margin-top: 2px;
+        background: var(--chip); color: var(--ink); font-size: 12.5px; font-weight: 900;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .rank-list li:nth-child(-n+3) .rank-num { background: var(--accent); color: var(--on-accent); }
+      .rank-title { font-size: 13.5px; line-height: 1.5; font-weight: 500; }
+      .rank-list li:hover .rank-title { color: var(--accent-ink); }
+      .rank-views { font-size: 11.5px; color: var(--ink-2); }
+      .side-cat { list-style: none; margin: 0; padding: 0; }
+      .side-cat li { border-bottom: 1px dotted var(--line); }
+      .side-cat li:last-child { border-bottom: 0; }
+      .side-cat button {
+        width: 100%; display: flex; justify-content: space-between; align-items: center;
+        background: none; border: 0; padding: 9px 2px; cursor: pointer; color: var(--ink);
+        font-weight: 500; text-align: left; min-height: 40px;
+      }
+      .side-cat button:hover { color: var(--accent-ink); }
+      .side-cat .n { font-size: 12px; color: var(--ink-2); background: var(--chip); border-radius: 10px; padding: 0 8px; }
+      .about-text { font-size: 12.5px; color: var(--ink-2); margin: 0; }
+      .side-ad { margin: 0; }
+
+      /* ---------- 記事ページ ---------- */
+      .back-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+        padding: 8px 14px; font-weight: 700; cursor: pointer; color: var(--ink); margin-bottom: 14px;
+      }
+      .back-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .article { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 20px 8px; box-shadow: var(--shadow); }
+      .article h1 { font-size: 22px; line-height: 1.55; font-weight: 900; margin: 8px 0 10px; }
+      @media (max-width: 560px) { .article h1 { font-size: 18.5px; } .article { padding: 16px 14px 6px; } }
+      .article-hero { margin: 14px 0 6px; }
+      .article-hero img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 6px; }
+      .thread-info {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
+        padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 12px 0 4px;
+      }
+      .thread-info b { color: var(--ink); }
+      .res { border-top: 1px solid var(--line); padding: 12px 10px; }
+      .res.op { background: var(--res-op); border-radius: 6px; border-top-color: transparent; margin-top: 8px; }
+      .res-head { font-size: 12px; color: var(--ink-2); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+      .res-num { font-weight: 900; color: var(--accent-ink); font-size: 13px; }
+      .res-name { color: var(--name); font-weight: 700; }
+      .op-tag { background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-weight: 700; border-radius: 3px; padding: 0 5px; }
+      .res-body { margin-top: 4px; font-size: 14.5px; overflow-wrap: anywhere; }
+      .res-body .anchor { color: var(--accent-ink); font-weight: 700; }
+      .matome-box {
+        background: var(--accent-soft); border-radius: 8px; padding: 14px 16px; margin: 18px 0 6px;
+      }
+      .matome-box h3 { margin: 0 0 6px; font-size: 15px; font-weight: 900; }
+      .matome-box p { margin: 0; font-size: 13.5px; }
+      .pn-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+      .pn-btn {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+        padding: 10px 12px; cursor: pointer; text-align: left; color: var(--ink); min-height: 52px;
+      }
+      .pn-btn.next { text-align: right; }
+      .pn-btn:hover { border-color: var(--accent); }
+      .pn-btn .dir { font-size: 11.5px; color: var(--ink-2); font-weight: 700; display: block; }
+      .pn-btn .ttl { font-size: 13px; font-weight: 700; line-height: 1.45; display: block; }
+      .pn-btn[disabled] { opacity: .4; cursor: default; }
+      .related { margin-top: 22px; }
+      .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+      .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; cursor: pointer; box-shadow: var(--shadow); }
+      .rel-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+      .rel-card div { padding: 8px 11px 10px; font-size: 13px; font-weight: 700; line-height: 1.5; }
+      .rel-card:hover div { color: var(--accent-ink); }
+
+      /* ---------- フッター ---------- */
+      footer { background: var(--head-bg); color: var(--ink-2); margin-top: 10px; border-top: 1px solid rgba(255, 63, 158, .25); }
+      .foot-inner { padding: 26px 0 30px; font-size: 12.5px; }
+      .foot-name { color: var(--head-ink); font-weight: 900; font-size: 16px; margin-bottom: 6px; }
+      .foot-inner p { margin: 0 0 8px; }
+      .foot-links { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+      .foot-links span { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+      /* ---------- 新着フィード（アンテナ風・タイトル一覧） ---------- */
+      .feed {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 10px 14px 12px; margin: 16px 0 2px;
+      }
+      .feed-head { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 13.5px; margin-bottom: 4px; flex-wrap: wrap; }
+      .feed-head .live { background: var(--accent); color: var(--on-accent); font-size: 10.5px; border-radius: 3px; padding: 0 6px; font-weight: 700; }
+      .feed-head .feed-note { font-weight: 500; color: var(--ink-2); font-size: 11.5px; }
+      .feed ul { list-style: none; margin: 0; padding: 0; }
+      .feed li {
+        font-size: 13px; color: var(--ink); cursor: pointer; padding: 3px 0;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        border-bottom: 1px dotted var(--line);
+      }
+      .feed li:last-child { border-bottom: 0; }
+      .feed li:hover { color: var(--accent-ink); }
+      .feed .feed-time { font-weight: 700; color: var(--accent-ink); margin-right: 8px; font-size: 12px; }
+
+      /* ---------- タグ ---------- */
+      .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+      .tag-chip {
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+        border-radius: 10px; font-size: 11px; padding: 0 8px; cursor: pointer; min-height: 22px;
+      }
+      .tag-chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .tag-chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+      .tag-clear { color: var(--accent-ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+      .new-badge {
+        background: var(--accent); color: var(--on-accent); font-weight: 900;
+        padding: 0 6px; border-radius: 4px; font-size: 11px;
+        box-shadow: 0 0 8px rgba(255, 63, 158, .45);
+      }
+
+      /* ---------- ランキング切替タブ ---------- */
+      .rank-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+      .rank-tabs button {
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+        border-radius: 6px; padding: 3px 12px; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 28px;
+      }
+      .rank-tabs button.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+      /* ---------- 一覧の表示切替 ---------- */
+      .list-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .view-toggle { display: flex; gap: 6px; }
+      .view-toggle button {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+        border-radius: 6px; padding: 3px 12px; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 28px;
+      }
+      .view-toggle button.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .post-list.grid-mode { grid-template-columns: repeat(3, 1fr); }
+      @media (max-width: 700px) { .post-list.grid-mode { grid-template-columns: repeat(2, 1fr); } }
+      .post-list.grid-mode .post { flex-direction: column; gap: 8px; }
+      .post-list.grid-mode .post-thumb { width: 100%; }
+      .post-list.grid-mode .post-excerpt { display: none; }
+
+      /* ---------- お勧めサイト（相互リンク）／流入元ランキング ---------- */
+      .link-list { list-style: none; margin: 0; padding: 0; }
+      .link-list li { border-bottom: 1px dotted var(--line); padding: 6px 0; font-size: 13px; }
+      .link-list li:last-child { border-bottom: 0; }
+      .link-list a { font-weight: 700; text-decoration: none; }
+      .link-list a:hover { text-decoration: underline; }
+      .link-list .link-note { display: block; font-size: 11.5px; color: var(--ink-2); }
+      .ref-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+      .ref-list li { display: flex; justify-content: space-between; gap: 8px; }
+      .ref-list .ref-name { font-weight: 500; }
+      .ref-list .ref-n { color: var(--ink-2); font-size: 12px; }
+
+      /* ---------- 有名サイト分析メモ ---------- */
+      .analysis-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+      .analysis-list b { color: var(--ink); }
+      .analysis-list .adopt { color: var(--accent-ink); font-weight: 700; }
+    </style>
+  </head>
+  <body>
+
+    <!-- 年齢に関する注意文（文言のみ） -->
+    <div class="notice-bar">このサイトはアダルトな話題を扱うまとめサイトです。<b>18歳未満の方は閲覧できません。</b></div>
+
+    <!-- ヘッダー -->
+    <header class="site-head">
+      <div class="wrap">
+        <div class="head-top">
+          <span id="todayLabel">2026年11月24日（火）</span>
+          <span class="age-tag">18歳未満閲覧禁止</span>
+        </div>
+        <div class="head-main">
+          <a class="logo" href="#" id="logoHome">
+            <span class="logo-name">夜な<span class="neon">夜な</span>速報</span>
+            <span class="logo-sub">夜の話題まとめ — AV・風俗・熟女・体験談</span>
+          </a>
+          <form class="head-search" id="searchForm" role="search">
+            <input type="search" id="searchInput" placeholder="記事タイトルで検索" aria-label="記事タイトルで検索" />
+            <button type="submit">検索</button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- カテゴリナビ -->
+    <nav class="catnav" aria-label="カテゴリ">
+      <div class="wrap">
+        <div class="catnav-inner" id="catNav"></div>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <!-- 一覧ビュー -->
+      <div id="listView">
+        <div class="feed" id="feedBox" aria-label="新着フィード"></div>
+        <div class="layout">
+          <div>
+            <section id="pickupSection">
+              <h2 class="section-title">注目のまとめ</h2>
+              <article class="pickup" id="pickupCard" tabindex="0" role="button" aria-label="注目記事を開く"></article>
+            </section>
+
+            <section>
+              <div class="list-head">
+                <h2 class="section-title"><span id="listTitle">新着記事</span><span class="count" id="listCount"></span></h2>
+                <div class="view-toggle" role="group" aria-label="一覧の表示切替">
+                  <button type="button" id="viewListBtn" class="active">リスト</button>
+                  <button type="button" id="viewGridBtn">サムネイル</button>
+                </div>
+              </div>
+              <div id="tagInfo"></div>
+              <div class="post-list" id="postList"></div>
+              <div class="empty-msg" id="emptyMsg" hidden>条件に合う記事がありません。検索ワードやカテゴリを変えてみてください。</div>
+              <button class="more-btn" id="moreBtn" type="button">もっと見る</button>
+            </section>
+
+            <div class="ad-slot" aria-label="広告枠サンプル">
+              <div class="ad-label">AD</div>
+              <div class="ad-size">広告枠サンプル（記事下・728×90 / スマホ 320×100）</div>
+              <p>アフィリエイト広告の掲載位置を確認するための見本枠です</p>
+            </div>
+          </div>
+
+          <aside class="sidebar">
+            <div class="widget">
+              <h3>人気記事ランキング</h3>
+              <div class="rank-tabs" id="rankTabs"></div>
+              <ol class="rank-list" id="rankList"></ol>
+            </div>
+
+            <div class="ad-slot side-ad" aria-label="広告枠サンプル">
+              <div class="ad-label">AD</div>
+              <div class="ad-size">広告枠サンプル（300×250）</div>
+              <p>サイドバー上部の掲載位置見本です</p>
+            </div>
+
+            <div class="widget">
+              <h3>カテゴリ</h3>
+              <ul class="side-cat" id="sideCats"></ul>
+            </div>
+
+            <div class="widget">
+              <h3>お勧めサイト（相互リンク）</h3>
+              <ul class="link-list">
+                <li><a href="https://newmofu.doorblog.jp/" target="_blank" rel="noopener">にゅーもふ</a><span class="link-note">ランキング型アンテナ。集客の心臓部</span></li>
+                <li><a href="http://newpuru.doorblog.jp/" target="_blank" rel="noopener">にゅーぷる</a><span class="link-note">アダルト寄りの姉妹アンテナ</span></li>
+                <li><a href="https://www.elog-ch.net/" target="_blank" rel="noopener">エログちゃんねる</a><span class="link-note">エロブログ専門アンテナ</span></li>
+                <li><a href="https://5ch-echiechi.doorblog.jp/" target="_blank" rel="noopener">5chえちえち</a><span class="link-note">R-18系5chまとめの大手</span></li>
+                <li><a href="https://2ch-ero-report.blog.jp/" target="_blank" rel="noopener">2chエロ砲</a><span class="link-note">R-18スレ＋ニュースのまとめ</span></li>
+              </ul>
+              <p class="about-text" style="margin-top:8px;">相互リンク募集中。アンテナへの登録と相互リンクが、この種のサイトの集客の基本動作です（ひな形用の欄）。</p>
+            </div>
+
+            <div class="widget">
+              <h3>アクセスランキング（流入元）</h3>
+              <ol class="ref-list" id="refList"></ol>
+              <p class="about-text" style="margin-top:8px;">流入元を公開すると、相互リンク先への送客と人気アピールを兼ねられます（数値はひな形用のサンプル表示）。</p>
+            </div>
+
+            <div class="widget">
+              <h3>このサイトについて</h3>
+              <p class="about-text">夜の話題を扱う掲示板のスレッドを、カテゴリ別に読みやすくまとめるアダルト向けまとめサイトのひな形です。現在掲載している記事はすべてレイアウト確認用のサンプル記事で、実在のスレッドではありません。</p>
+            </div>
+
+            <div class="widget">
+              <h3>運営メモ（ひな形用）</h3>
+              <p class="about-text">実在の掲示板の書き込みを転載するには、各掲示板の利用条件とライセンス（5chの場合は5ch.ioのライセンス登録）の確認・取得が先に必要です。このひな形は、その手続きが済むまでのレイアウト検討用です。</p>
+            </div>
+
+            <div class="widget">
+              <h3>有名サイト分析メモ（ひな形用）</h3>
+              <p class="about-text">検索上位の有名アダルトまとめ系サイト5つを実際に開いて調べ、「いいとこ」をこのひな形に取り入れました。この業界は「記事を書くまとめ層」と「記事を集めて送るアンテナ層」の2層構造で、アンテナが集客の心臓部です。</p>
+              <ul class="analysis-list">
+                <li><b>5chえちえち</b>（まとめ層）— R-18系の5chスレと芸能ニュースを毎日複数本更新。流入元のアクセスランキングを公開し、サイドバーに相互リンク集。<br />ジャンル：5ch R-18全般＋ニュース<br /><span class="adopt">採用：新着一覧の主役化／流入元ランキング／相互リンク欄</span></li>
+                <li><b>2chエロ砲</b>（まとめ層）— R-18スレ＋ニュース紹介。カテゴリは大まかに、細かい切り分けはタグで。出典リンクを明記し「相互リンク大歓迎」と公言。<br />ジャンル：エロ話題・風俗・美人・国際ほか<br /><span class="adopt">採用：タグ機能／出典の明記</span></li>
+                <li><b>にゅーもふ</b>（アンテナ層）— INポイント制ランキングを1時間ごとに更新。サムネイルなし、タイトルだけの一覧で回遊の起点になる。<br />ジャンル：総合（アダルト含む全ジャンル）<br /><span class="adopt">採用：タイトル勝負の新着フィード／ランキング</span></li>
+                <li><b>にゅーぷる</b>（アンテナ層）— にゅーもふのアダルト寄り姉妹サイト。ブログ単位のランキング自体がコンテンツ。「サイト別／ランキング／最新記事」の表示切替あり。<br />ジャンル：アダルト中心の総合<br /><span class="adopt">採用：表示切替／期間別ランキング</span></li>
+                <li><b>エログちゃんねる</b>（アンテナ層）— エロブログ専門に絞ったアンテナ（詳細は二次情報のみで未確認）。<br />ジャンル：エロブログ（画像・動画系中心）<br /><span class="adopt">採用：ジャンル特化の考え方</span></li>
+              </ul>
+              <p class="about-text" style="margin-top:10px;">共通パターン：更新頻度が命／タイトルは【速報】などの接頭辞＋断定・問いかけの釣り型／カテゴリは大まか＋タグで補完／年齢確認ゲートは置かず「18歳未満の方はご遠慮ください」の文言のみ（このひな形も文言のみに統一）。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 記事ビュー -->
+      <div id="articleView" hidden>
+        <div class="layout">
+          <div>
+            <button class="back-btn" id="backBtn" type="button">← 記事一覧にもどる</button>
+            <article class="article" id="articleBox"></article>
+            <div class="ad-slot" aria-label="広告枠サンプル">
+              <div class="ad-label">AD</div>
+              <div class="ad-size">広告枠サンプル（記事下・728×90 / スマホ 320×100）</div>
+              <p>記事ページ下部の掲載位置見本です</p>
+            </div>
+            <nav class="pn-nav" aria-label="前後の記事">
+              <button class="pn-btn prev" id="prevBtn" type="button"></button>
+              <button class="pn-btn next" id="nextBtn" type="button"></button>
+            </nav>
+            <section class="related">
+              <h2 class="section-title">関連記事</h2>
+              <div class="related-grid" id="relatedGrid"></div>
+            </section>
+          </div>
+
+          <aside class="sidebar">
+            <div class="widget">
+              <h3>人気記事ランキング</h3>
+              <div class="rank-tabs" id="rankTabs2"></div>
+              <ol class="rank-list" id="rankList2"></ol>
+            </div>
+            <div class="ad-slot side-ad" aria-label="広告枠サンプル">
+              <div class="ad-label">AD</div>
+              <div class="ad-size">広告枠サンプル（300×250）</div>
+              <p>サイドバー上部の掲載位置見本です</p>
+            </div>
+            <div class="widget">
+              <h3>カテゴリ</h3>
+              <ul class="side-cat" id="sideCats2"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap foot-inner">
+        <div class="foot-name">夜な夜な速報</div>
+        <p>夜の話題を集めたアダルト向けまとめサイトのひな形です。掲載中の記事はすべてサンプル記事であり、実在の掲示板スレッドの転載ではありません。実運用では、転載元の利用条件とライセンスを確認・取得したうえで記事を作成します。</p>
+        <p>18歳未満の方は閲覧できません。各サービスの利用には、それぞれの利用規約と年齢条件が適用されます。</p>
+        <div class="foot-links">
+          <span data-cat-link="av">AV</span>
+          <span data-cat-link="manga">エロ漫画・同人</span>
+          <span data-cat-link="eroge">エロゲー</span>
+          <span data-cat-link="fuzoku">風俗</span>
+          <span data-cat-link="sm">SM・フェチ</span>
+          <span data-cat-link="jukujo">熟女</span>
+          <span data-cat-link="doseiai">同性愛・レズ</span>
+          <span data-cat-link="taiken">体験談</span>
+        </div>
+        <p>© 2026 夜な夜な速報</p>
+      </div>
+    </footer>
+
+<script>
+"use strict";
+
+var CATEGORIES = [
+{ id: "all", label: "総合トップ"},
+{ id: "av", label: "AV"},
+{ id: "manga", label: "エロ漫画・同人"},
+{ id: "eroge", label: "エロゲー"},
+{ id: "fuzoku", label: "風俗"},
+{ id: "sm", label: "SM・フェチ"},
+{ id: "jukujo", label: "熟女"},
+{ id: "doseiai", label: "同性愛・レズ"},
+{ id: "taiken", label: "体験談"}
+];
+function catLabel(id) {
+for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i].label;
+return id;
+}
+
+/* サンプル記事データ（レイアウト確認用。実在のスレッドではありません） */
+var ARTICLES = [
+{
+id: 1, cat: "av", img: "assets/thumb-tv.webp", pickup: true,
+title: "【速報】今月の新作AV、当たり作が多すぎて住人の財布が悲鳴を上げている件",
+excerpt: "話題作が集中した今月の新作ラインナップ。どれから買うべきか、見放題で待つべきか、住人たちの優先順位争いが白熱したまとめスレ。",
+date: "2026/11/24 02:14", views: 48210, board: "AV総合板", thread: "今月の新作AV優先順位スレ",
+comments: [
+{ op: true, body: "今月の新作、気になるのが5本もある。全部は買えないから優先順位を相談したい"},
+{ body: "今月は確かに豊作すぎる"},
+{ body: "まずジャケットとサンプルで3本に絞れ"},
+{ op: true, body: ">>3 絞った。①鉄板シリーズの新作 ②気になってた女優の単体作 ③企画ものの話題作。どれも外したくない"},
+{ body: "②は単品で買う価値あると思う。①は見放題に入るの早いぞ"},
+{ body: "セール待ちも含めて計画的にいかないと破産する月だ"},
+{ body: "レビューの星より「当たりだった」という短い感想の方が信用できる"},
+{ op: true, body: "結論、②を単品購入、①と③は見放題とセールを待つ。これで財布も守れる"},
+{ body: "賢い買い方だ。今月は我慢も大事"}
+],
+summary: "新作が豊作の月は、単品で買うものと見放題・セールで待つものを分けるのが財布に優しい、というのがスレの結論。レビューの傾向を見て優先順位を付ける声が目立った。"
+},
+{
+id: 2, cat: "fuzoku", img: "assets/thumb-city.webp",
+title: "初めてのソープ、緊張で店の前を3往復したワイが料金と流れを全部報告するｗｗｗ",
+excerpt: "下調べはしたのに、いざ店の前では足がすくむ。意を決して入った先に待っていたのは、拍子抜けするほど丁寧な案内と、最初に全部説明される明朗な料金だったという報告スレ。",
+date: "2026/11/24 01:03", views: 31540, board: "ソープ板", thread: "初めてのソープ報告スレ",
+comments: [
+{ op: true, body: "予約までしたのに、店の前を3往復した。4周目で「さすがに怪しい」と思って入った"},
+{ body: "3往復は序の口。俺は一旦帰った"},
+{ op: true, body: "中は思ったより普通で、受付の説明も丁寧。総額も最初に全部説明されたから、ぼったくりの不安は消えた"},
+{ body: "結局、怖さの正体は「知らないこと」なんだよな"},
+{ body: "事前に公式サイトで料金と流れを確認しておくと、当日の緊張が半分になる"},
+{ body: "入店から退店までの流れ、もっと詳しく頼む"},
+{ op: true, body: ">>6 受付でコース確認→待合→案内、という流れ。オプションはその場で断れる雰囲気だったのが安心した"},
+{ body: "初めては誰でも緊張する。それを笑わないのがこの板の良いところ"}
+],
+summary: "初めての緊張は「知らないこと」から来る。公式情報で料金と流れを先に押さえておけば、当日はだいぶ楽になる——体験者たちの共通見解だった。"
+},
+{
+id: 3, cat: "av", img: "assets/thumb-tv.webp",
+title: "【悲報】ワイ、見放題サービスを気づいたら3つ契約してた…住人が教える「重複契約」チェック術",
+excerpt: "セールにつられて入会し、解約を忘れて重複課金。同じ轍を踏んだ住人が続々と名乗り出て、契約中のサービスを棚卸しする方法がまとまった。",
+date: "2026/11/23 23:47", views: 27880, board: "AV総合板", thread: "見放題の重複契約に気づいたスレ",
+comments: [
+{ op: true, body: "カードの明細見たら見放題が3つ並んでた。全部「初月セール」から入ったやつ。解約忘れ怖い"},
+{ body: "あるあるすぎる"},
+{ body: "1つはもう半年ログインしてなかったりする"},
+{ op: true, body: "とりあえず全部マイページ開いて契約日と更新日をメモした。使ってないのは即解約。月3,000円浮いた"},
+{ body: "セールは「安い」じゃなくて「入会のきっかけ」でしかないからな"},
+{ body: "見放題同士は作品が被ることも多い。1つに絞るなら新作の更新頻度で選ぶのが無難"},
+{ body: "解約ページが分かりにくいサービスは、その時点で候補から外す派"},
+{ op: true, body: "教訓：入会した日にカレンダーへ解約リマインドを入れる。これで二度と重複しない"}
+],
+summary: "セール入会→解約忘れ→重複課金は鉄板の失敗パターン。入会と同時にリマインドを設定し、契約は定期的に棚卸しする——当たり前だが効く対策が共有された。"
+},
+{
+id: 4, cat: "manga", img: "assets/thumb-phone.webp",
+title: "電子で買ったエロ漫画、気づいたら200冊超えてた…住人の蔵書管理がガチすぎる件",
+excerpt: "セールのたびに増えていく電子の蔵書。タグ付け、作家別フォルダ、読み返し用リストまで、住人たちの管理術が次々と共有された。",
+date: "2026/11/23 22:31", views: 19860, board: "エロ漫画小説板", thread: "電子の蔵書管理スレ",
+comments: [
+{ op: true, body: "気づいたら電子のエロ漫画が200冊を超えてた。読みたい1冊を探すのに10分かかる。みんなどう管理してる？"},
+{ body: "200冊はまだ序の口という現実"},
+{ body: "作家別にリスト化しておくと再読が捗るぞ"},
+{ body: "セールで買ったまま未読、が一番多いパターン"},
+{ op: true, body: "タグ付けできるアプリに移行したら世界が変わった。「後で読む」タグが一番大事"},
+{ body: "同人誌はイベントごとにフォルダ分け派"},
+{ body: "結論：買う前に「積み本リスト」を見る習慣をつける"}
+],
+summary: "増え続ける電子の蔵書は、タグとリストで管理するのが正解という結論。セール買いと積み本問題は、多くの住人の共通の悩みだった。"
+},
+{
+id: 5, cat: "taiken", img: "assets/thumb-city.webp",
+title: "【報告】初めての風俗、緊張しすぎて店の前を3往復したワイが意を決して入った結果",
+excerpt: "初めての風俗店。調べに調べて行ったのに、入口の前で3往復。えいやで入った先に待っていたのは、拍子抜けするほど普通で丁寧な対応だったという報告。",
+date: "2026/11/23 21:18", views: 35420, board: "風俗全般板", thread: "初めての風俗を語るスレ",
+comments: [
+{ op: true, body: "予約までしたのに、店の前を3往復した。4周目で「さすがに怪しい」と思って入った"},
+{ body: "3往復は序の口。俺は一旦帰った"},
+{ op: true, body: "中は思ったより普通で、受付の説明も丁寧。料金も最初に全部説明されたから、ぼったくりの不安は消えた"},
+{ body: "結局、怖さの正体は「知らないこと」なんだよな"},
+{ body: "事前に公式サイトで料金と流れを確認しておくと、当日の緊張が半分になる"},
+{ body: "初めては誰でも緊張する。それを笑うスレじゃないのが良い"},
+{ op: true, body: "終わってみれば「なんで3往復したんだ」って自分で笑った。次は1往復で済ませたい"}
+],
+summary: "初めての緊張は「知らないこと」から来る。公式情報で料金と流れを先に押さえておけば、当日はだいぶ楽になる——体験者たちの共通見解だった。"
+},
+{
+id: 6, cat: "eroge", img: "assets/thumb-phone.webp",
+title: "積みゲーが30本を超えた住人たち、エロゲーの「消化順」で大論争になった件ｗｗｗ",
+excerpt: "セールで買って満足してしまう積みゲー問題。新作優先か、名作からか、短編で数を減らすか。住人たちの持論がぶつかり合った。",
+date: "2026/11/23 20:05", views: 52130, board: "エロゲー板", thread: "積みゲー消化順スレ",
+comments: [
+{ op: true, body: "積みゲーが30本を超えた。このままでは一生消化できない。みんなはどういう順番で崩してる？"},
+{ body: "30本はまだ可愛い方"},
+{ body: "短編から崩すと達成感があって続くぞ"},
+{ op: true, body: "名作と呼ばれるやつを後回しにしすぎて、環境が変わって起動しなくなるのが一番怖い"},
+{ body: "それはある。古い順にやるべきという意見も分かる"},
+{ body: "セールは「安いから買う」じゃなく「今やるから買う」に変えたら積みが止まった"},
+{ body: "結局、1本終わらせるたびに次を決めるのが一番平和"}
+],
+summary: "積みゲーの消化に正解はないが、「買い方を変える」のが根本対策という点では意見が一致。古い作品から崩す派と短編から崩す派で最後まで割れた。"
+},
+{
+id: 7, cat: "av", img: "assets/thumb-tv.webp",
+title: "VR作品、思ったより「買い」だった…対応作品の探し方で住人の意見が割れた件",
+excerpt: "半信半疑で手を出したVR作品。没入感には一同驚きつつ、対応作品の探し方や、見放題で試すか単品で買うかで意見が真っ二つに割れた。",
+date: "2026/11/23 18:52", views: 22340, board: "AV女優板", thread: "VR作品は買いか様子見かスレ",
+comments: [
+{ op: true, body: "セールでゴーグル買って試したら、想像の3倍すごかった。ただし作品選びを間違えると一気に冷める"},
+{ body: "最初の一本が大事なのは分かる"},
+{ body: "見放題で数を見てから、当たりを単品で買うのが正解ルートだと思う"},
+{ body: "対応作品かどうかはタイトルで判断しにくいのが難点"},
+{ op: true, body: "ジャンルで絞るより、レビューの「臨場感」系の言葉を目安にするのが当たり率高い気がする"},
+{ body: "機材のセッティングで挫折する人もいるから、最初は手軽さ重視で"},
+{ body: "結局「試せる環境があるなら一度は試せ」が結論になりそう"}
+],
+summary: "VRは体験してみないと分からない、が総意。見放題で当たりを探し、気に入ったら単品へ——という段階を踏む買い方が支持を集めた。"
+},
+{
+id: 8, cat: "sm", img: "assets/thumb-phone.webp",
+title: "初めての緊縛体験、思ったより「静かで集中する時間」だったという報告に住人がざわついた",
+excerpt: "SMは怖いものという先入観を持ったまま体験した住人の報告。事前の合意と確認の大切さ、そして想像と違った落ち着いた空気感が語られた。",
+date: "2026/11/23 17:26", views: 18760, board: "SM板", thread: "初めてのSM体験報告スレ",
+comments: [
+{ op: true, body: "正直、怖いイメージしかなかった。でも実際は、事前に「ここまでOK」を細かく確認してから始まる、思ったより丁寧な世界だった"},
+{ body: "合意と確認が全て、というのは本当"},
+{ body: "痛い・怖いだけじゃないジャンルだよな"},
+{ op: true, body: "緊縛は静かで集中する時間だった。終わった後の緩める瞬間まで含めて一つの体験という感じ"},
+{ body: "フェチは人それぞれ深い。否定せず聞けるのがこの板の良さ"},
+{ body: "初心者は専門店や経験者のいる場で、無理のない範囲からが鉄則"},
+{ body: "「恥ずかしい」は最初だけ。自分の好みを知るのは普通のことだと思う"}
+],
+summary: "SM・フェチの世界は、合意と安全確認が前提の、思ったより丁寧な文化だというのが体験者の実感。先入観だけで決めつけない姿勢に共感が集まった。"
+},
+{
+id: 9, cat: "jukujo", img: "assets/thumb-konbini.webp",
+title: "年上女性の落ち着きに惹かれる理由、住人たちが真剣に言語化してみた結果ｗｗｗ",
+excerpt: "若さだけが魅力ではない。会話の余裕、包容力、所作の美しさ。熟女ジャンルの支持者たちが、その魅力を真面目に語り合ったスレ。",
+date: "2026/11/23 15:40", views: 15420, board: "熟女板", thread: "年上女性の魅力を語るスレ",
+comments: [
+{ op: true, body: "年上女性の何がいいのか、うまく言葉にできない。みんなはどこに惹かれる？"},
+{ body: "会話に余裕があるところ。焦らなくていい安心感"},
+{ body: "所作と声のトーンが落ち着いていて、ずっと聞いていられる"},
+{ body: "経験からくる包容力は、若さでは代替できない"},
+{ op: true, body: "「大人の色気は積み重ね」って言葉が一番しっくりきた"},
+{ body: "作品でも、演技の自然さはベテラン勢が頭一つ抜けてる"},
+{ body: "結論：魅力は年齢じゃなく、その人の積み重ね全体"}
+],
+summary: "熟女の魅力は、余裕と包容力と積み重ね。年齢そのものではなく、その人が重ねてきた時間に惹かれる——という言語化に、多くの住人が頷いた。"
+},
+{
+id: 10, cat: "doseiai", img: "assets/thumb-city.webp",
+title: "百合・レズ作品の尊さを語るスレ、住人の熱量が想像の3倍だった件",
+excerpt: "繊細な距離感、視線の演技、関係性の丁寧な描写。百合作品の魅力を語り始めたら止まらなくなった住人たちの、愛の深いまとめ。",
+date: "2026/11/23 13:12", views: 29980, board: "レズ・百合萌え板", thread: "百合・レズ作品の尊さを語るスレ",
+comments: [
+{ op: true, body: "百合作品の良さって、距離が縮まる過程の丁寧さだと思う。あの繊細さは他ジャンルにない"},
+{ body: "視線だけで関係性が伝わるシーン、名場面多すぎる"},
+{ body: "同人でも百合は作画と空気感にこだわる作家が多い印象"},
+{ op: true, body: "激しさじゃなく「尊さ」で心が満たされるのが、このジャンルの独自性だよな"},
+{ body: "レズ作品は演技力のある女優同士だと化学反応がすごい"},
+{ body: "語り出すと止まらないのがこの板の通常運転"},
+{ body: "次のおすすめ交換会も楽しみにしてる"}
+],
+summary: "百合・レズ作品の魅力は、距離感と関係性の丁寧な描写にある。激しさではなく尊さで満たされる——という独自の価値観が、熱量高く共有された。"
+}
+];
+
+      /* 有名まとめサイト分析から採用した要素：タグ（2chエロ砲式）／期間別閲覧数（ランキング用）／流入元（5chえちえち式） */
+      var TAGS = {
+        1: ["新作", "見放題", "女優"],
+        2: ["初めて", "料金", "ソープ"],
+        3: ["見放題", "節約", "契約見直し"],
+        4: ["電子書籍", "セール", "同人"],
+        5: ["初めて", "体験談", "料金"],
+        6: ["積みゲー", "セール", "名作"],
+        7: ["VR", "見放題", "女優"],
+        8: ["緊縛", "初めて", "体験談"],
+        9: ["熟女", "考察"],
+        10: ["百合", "同人", "女優"]
+      };
+      var VIEWS_DAY = { 1: 3200, 2: 2600, 3: 2900, 4: 1500, 5: 3100, 6: 4800, 7: 1900, 8: 1300, 9: 900, 10: 2400 };
+      var VIEWS_WEEK = { 1: 12900, 2: 9800, 3: 15200, 4: 6400, 5: 11800, 6: 21400, 7: 8600, 8: 5900, 9: 4300, 10: 10300 };
+      var REFERRERS = [
+        { name: "Google検索", n: "38%" },
+        { name: "にゅーもふ", n: "21%" },
+        { name: "エログちゃんねる", n: "12%" },
+        { name: "にゅーぷる", n: "9%" },
+        { name: "X（旧Twitter）", n: "7%" }
+      ];
+      var NEW_IDS = ARTICLES.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3).map(function (a) { return a.id; });
+
+      /* ---------- 状態 ---------- */
+      var PAGE_SIZE = 6;
+      var state = { cat: "all", query: "", tag: "", shown: PAGE_SIZE, articleId: null, rankPeriod: "week", viewMode: "list" };
+
+      var $ = function (id) { return document.getElementById(id); };
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function fmtNum(n) { return n.toLocaleString("ja-JP"); }
+      function byId(id) {
+        for (var i = 0; i < ARTICLES.length; i++) if (ARTICLES[i].id === id) return ARTICLES[i];
+        return null;
+      }
+      function filtered() {
+        return ARTICLES.filter(function (a) {
+          var okCat = state.cat === "all" || a.cat === state.cat;
+          var okQ = !state.query || a.title.indexOf(state.query) !== -1 || a.excerpt.indexOf(state.query) !== -1;
+          var okT = !state.tag || (TAGS[a.id] || []).indexOf(state.tag) !== -1;
+          return okCat && okQ && okT;
+        });
+      }
+      function metaHtml(a, hot) {
+        return '<span class="cat-chip' + (hot ? " hot" : "") + '">' + esc(catLabel(a.cat)) + "</span>" +
+          (NEW_IDS.indexOf(a.id) !== -1 ? '<span class="new-badge">NEW</span>' : "") +
+          '<span class="sample-tag">サンプル記事</span>' +
+          "<span>" + esc(a.date) + "</span>";
+      }
+      function tagsHtml(a) {
+        var tags = TAGS[a.id] || [];
+        if (!tags.length) return "";
+        return '<div class="tag-row">' + tags.map(function (t) {
+          return '<button type="button" class="tag-chip' + (state.tag === t ? " active" : "") + '" data-tag="' + esc(t) + '">#' + esc(t) + "</button>";
+        }).join("") + "</div>";
+      }
+      function bindTags(root) {
+        root.querySelectorAll(".tag-chip").forEach(function (chip) {
+          chip.addEventListener("click", function (e) {
+            e.stopPropagation();
+            setTag(chip.getAttribute("data-tag"));
+          });
+        });
+      }
+      function setTag(t) {
+        state.tag = state.tag === t ? "" : t;
+        state.shown = PAGE_SIZE;
+        showList();
+        renderList();
+        window.scrollTo({ top: 0 });
+      }
+      function statsHtml(a) {
+        return '<div class="stats"><span>レス数 <b>' + a.comments.length + '</b></span>' +
+          "<span>閲覧 <b>" + fmtNum(a.views) + "</b></span></div>";
+      }
+
+      /* ---------- カテゴリナビ ---------- */
+      function renderCatNav() {
+        var nav = $("catNav");
+        nav.innerHTML = "";
+        CATEGORIES.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "cat-btn" + (state.cat === c.id ? " active" : "");
+          b.textContent = c.label;
+          b.addEventListener("click", function () { setCategory(c.id); });
+          nav.appendChild(b);
+        });
+      }
+      function renderSideCats(el) {
+        el.innerHTML = "";
+        CATEGORIES.slice(1).forEach(function (c) {
+          var n = ARTICLES.filter(function (a) { return a.cat === c.id; }).length;
+          var li = document.createElement("li");
+          var b = document.createElement("button");
+          b.type = "button";
+          b.innerHTML = "<span>" + esc(c.label) + '</span><span class="n">' + n + "件</span>";
+          b.addEventListener("click", function () { setCategory(c.id); });
+          li.appendChild(b);
+          el.appendChild(li);
+        });
+      }
+      function setCategory(id) {
+        state.cat = id;
+        state.tag = "";
+        state.shown = PAGE_SIZE;
+        showList();
+        renderCatNav();
+        renderList();
+        window.scrollTo({ top: 0 });
+      }
+
+      /* ---------- ランキング（期間切替つき） ---------- */
+      function rankKey(a) {
+        if (state.rankPeriod === "day") return VIEWS_DAY[a.id] || 0;
+        if (state.rankPeriod === "week") return VIEWS_WEEK[a.id] || 0;
+        return a.views;
+      }
+      function rankLabel() {
+        if (state.rankPeriod === "day") return "本日";
+        if (state.rankPeriod === "week") return "週間";
+        return "累計";
+      }
+      function renderRanking(el) {
+        var ranked = ARTICLES.slice().sort(function (a, b) { return rankKey(b) - rankKey(a); }).slice(0, 5);
+        el.innerHTML = "";
+        ranked.forEach(function (a, i) {
+          var li = document.createElement("li");
+          li.innerHTML = '<span class="rank-num">' + (i + 1) + '</span><span><span class="rank-title">' + esc(a.title) +
+            '</span><br /><span class="rank-views">' + rankLabel() + " " + fmtNum(rankKey(a)) + " / " + esc(catLabel(a.cat)) + "</span></span>";
+          li.addEventListener("click", function () { openArticle(a.id); });
+          el.appendChild(li);
+        });
+      }
+      function renderRankTabs() {
+        ["rankTabs", "rankTabs2"].forEach(function (id) {
+          var box = $(id);
+          if (!box) return;
+          box.innerHTML = "";
+          [["day", "本日"], ["week", "週間"], ["all", "総合"]].forEach(function (p) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = p[1];
+            if (state.rankPeriod === p[0]) b.className = "active";
+            b.addEventListener("click", function () {
+              state.rankPeriod = p[0];
+              renderRankTabs();
+              renderRanking($("rankList"));
+              renderRanking($("rankList2"));
+            });
+            box.appendChild(b);
+          });
+        });
+      }
+      function renderReferrers() {
+        var el = $("refList");
+        if (!el) return;
+        el.innerHTML = "";
+        REFERRERS.forEach(function (r, i) {
+          var li = document.createElement("li");
+          li.innerHTML = '<span class="ref-name">' + (i + 1) + ". " + esc(r.name) + '</span><span class="ref-n">' + esc(r.n) + "</span>";
+          el.appendChild(li);
+        });
+      }
+
+      /* ---------- 新着フィード（アンテナ風・タイトル一覧） ---------- */
+      function renderFeed() {
+        var items = ARTICLES.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 6);
+        var box = $("feedBox");
+        box.innerHTML = '<div class="feed-head"><span class="live">速報</span>新着フィード<span class="feed-note">アンテナ風・タイトル一覧（タイトル勝負の見せ方）</span></div><ul>' +
+          items.map(function (a) {
+            var parts = a.date.split(" ");
+            var t = parts[0].slice(5) + " " + parts[1];
+            return '<li data-feed="' + a.id + '"><span class="feed-time">' + t + "</span>" + esc(a.title) + "</li>";
+          }).join("") + "</ul>";
+        box.querySelectorAll("[data-feed]").forEach(function (li) {
+          li.addEventListener("click", function () { openArticle(Number(li.getAttribute("data-feed"))); });
+        });
+      }
+
+      /* ---------- 一覧描画 ---------- */
+      function renderPickup() {
+        var sec = $("pickupSection");
+        if (state.cat !== "all" || state.query || state.tag) { sec.hidden = true; return; }
+        sec.hidden = false;
+        var a = ARTICLES.filter(function (x) { return x.pickup; })[0];
+        $("pickupCard").innerHTML =
+          '<img src="' + a.img + '" alt="深夜のリビングで大画面テレビに映像作品が映るイラスト" />' +
+          '<div class="pickup-body"><div class="meta-row">' + metaHtml(a, true) + "</div>" +
+          "<h2>" + esc(a.title) + "</h2><p>" + esc(a.excerpt) + "</p>" + statsHtml(a) + tagsHtml(a) + "</div>";
+        bindTags($("pickupCard"));
+      }
+      function renderList() {
+        renderPickup();
+        var list = filtered();
+        var excludePickup = state.cat === "all" && !state.query && !state.tag;
+        var items = excludePickup ? list.filter(function (a) { return !a.pickup; }) : list;
+        $("listTitle").textContent = state.query ? "「" + state.query + "」の検索結果"
+          : (state.cat === "all" ? "新着記事" : catLabel(state.cat) + "の記事");
+        $("listCount").textContent = "全" + list.length + "件";
+        var ti = $("tagInfo");
+        if (state.tag) {
+          ti.innerHTML = '<p style="margin:0 0 10px;font-size:13px;">タグ「<b>#' + esc(state.tag) + '</b>」で絞り込み中　<span class="tag-clear" id="tagClear">絞り込みを解除</span></p>';
+          $("tagClear").addEventListener("click", function () { setTag(state.tag); });
+        } else {
+          ti.innerHTML = "";
+        }
+        $("viewListBtn").className = state.viewMode === "list" ? "active" : "";
+        $("viewGridBtn").className = state.viewMode === "grid" ? "active" : "";
+        var box = $("postList");
+        box.className = "post-list" + (state.viewMode === "grid" ? " grid-mode" : "");
+        box.innerHTML = "";
+        items.slice(0, state.shown).forEach(function (a) {
+          var el = document.createElement("article");
+          el.className = "post";
+          el.tabIndex = 0;
+          el.setAttribute("role", "button");
+          el.innerHTML =
+            '<div class="post-thumb"><img src="' + a.img + '" alt="" loading="lazy" /></div>' +
+            '<div class="post-body"><div class="meta-row">' + metaHtml(a, false) + "</div>" +
+            "<h3>" + esc(a.title) + "</h3>" +
+            '<p class="post-excerpt">' + esc(a.excerpt) + "</p>" + statsHtml(a) + tagsHtml(a) + "</div>";
+          bindTags(el);
+          el.addEventListener("click", function () { openArticle(a.id); });
+          el.addEventListener("keydown", function (e) { if (e.key === "Enter") openArticle(a.id); });
+          box.appendChild(el);
+        });
+        $("emptyMsg").hidden = items.length !== 0;
+        $("moreBtn").style.display = items.length > state.shown ? "" : "none";
+      }
+      $("moreBtn").addEventListener("click", function () {
+        state.shown += PAGE_SIZE;
+        renderList();
+      });
+
+      /* ---------- 記事ページ ---------- */
+      function resBodyHtml(text) {
+        return esc(text).replace(/&gt;&gt;(\d+)/g, '<span class="anchor">&gt;&gt;$1</span>');
+      }
+      function openArticle(id) {
+        var a = byId(id);
+        if (!a) return;
+        state.articleId = id;
+        var resHtml = a.comments.map(function (c, i) {
+          var head = '<span class="res-num">' + (i + 1) + "</span>" +
+            '<span class="res-name">' + (c.op ? "名無しさん＠スレ主" : "名無しさん＠夜の住人") + "</span>" +
+            (c.op ? '<span class="op-tag">スレ主</span>' : "") +
+            "<span>" + esc(a.date) + "</span><span>ID:sample" + (1000 + i * 37) + "</span>";
+          return '<div class="res' + (c.op ? " op" : "") + '"><div class="res-head">' + head +
+            '</div><div class="res-body">' + resBodyHtml(c.body) + "</div></div>";
+        }).join("");
+        $("articleBox").innerHTML =
+          '<div class="meta-row">' + metaHtml(a, false) + "</div>" +
+          "<h1>" + esc(a.title) + "</h1>" +
+          '<div class="meta-row"><span>閲覧 ' + fmtNum(a.views) + "</span><span>レス数 " + a.comments.length + "</span></div>" +
+          tagsHtml(a) +
+          '<div class="article-hero"><img src="' + a.img + '" alt="" /></div>' +
+          '<div class="thread-info">出典（サンプル）：5ch <b>' + esc(a.board) + "</b>『" + esc(a.thread) +
+          "』／実運用では元スレへのリンクをここに明記します。この記事はレイアウト確認用のサンプル記事です。実在のスレッドではありません。</div>" +
+          resHtml +
+          '<div class="matome-box"><h3>まとめ</h3><p>' + esc(a.summary) + "</p></div>";
+        bindTags($("articleBox"));
+        renderPn(a);
+        renderRelated(a);
+        $("listView").hidden = true;
+        $("articleView").hidden = false;
+        window.scrollTo({ top: 0 });
+      }
+      function renderPn(a) {
+        var idx = ARTICLES.indexOf(a);
+        var prev = ARTICLES[idx - 1], next = ARTICLES[idx + 1];
+        var pb = $("prevBtn"), nb = $("nextBtn");
+        if (prev) {
+          pb.disabled = false;
+          pb.innerHTML = '<span class="dir">← 前の記事</span><span class="ttl">' + esc(prev.title) + "</span>";
+          pb.onclick = function () { openArticle(prev.id); };
+        } else {
+          pb.disabled = true;
+          pb.innerHTML = '<span class="dir">← 前の記事</span><span class="ttl">これより前の記事はありません</span>';
+          pb.onclick = null;
+        }
+        if (next) {
+          nb.disabled = false;
+          nb.innerHTML = '<span class="dir">次の記事 →</span><span class="ttl">' + esc(next.title) + "</span>";
+          nb.onclick = function () { openArticle(next.id); };
+        } else {
+          nb.disabled = true;
+          nb.innerHTML = '<span class="dir">次の記事 →</span><span class="ttl">これより後の記事はありません</span>';
+          nb.onclick = null;
+        }
+      }
+      function renderRelated(a) {
+        var rel = ARTICLES.filter(function (x) { return x.cat === a.cat && x.id !== a.id; })
+          .concat(ARTICLES.filter(function (x) { return x.cat !== a.cat && x.id !== a.id; })).slice(0, 3);
+        var grid = $("relatedGrid");
+        grid.innerHTML = "";
+        rel.forEach(function (r) {
+          var d = document.createElement("div");
+          d.className = "rel-card";
+          d.innerHTML = '<img src="' + r.img + '" alt="" loading="lazy" /><div>' + esc(r.title) + "</div>";
+          d.addEventListener("click", function () { openArticle(r.id); });
+          grid.appendChild(d);
+        });
+      }
+      function showList() {
+        state.articleId = null;
+        $("articleView").hidden = true;
+        $("listView").hidden = false;
+      }
+      $("backBtn").addEventListener("click", function () {
+        showList();
+        window.scrollTo({ top: 0 });
+      });
+      $("logoHome").addEventListener("click", function (e) {
+        e.preventDefault();
+        state.query = "";
+        $("searchInput").value = "";
+        setCategory("all");
+      });
+
+      /* ---------- 検索 ---------- */
+      $("searchForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.query = $("searchInput").value.trim();
+        state.cat = "all";
+        state.tag = "";
+        state.shown = PAGE_SIZE;
+        renderCatNav();
+        showList();
+        renderList();
+        window.scrollTo({ top: 0 });
+      });
+
+      /* ---------- フッターのカテゴリリンク ---------- */
+      document.querySelectorAll("[data-cat-link]").forEach(function (el) {
+        el.addEventListener("click", function () { setCategory(el.getAttribute("data-cat-link")); });
+      });
+      $("pickupCard").addEventListener("click", function () {
+        var a = ARTICLES.filter(function (x) { return x.pickup; })[0];
+        openArticle(a.id);
+      });
+      $("pickupCard").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") $("pickupCard").click();
+      });
+
+      /* ---------- 表示切替（リスト／サムネイル） ---------- */
+      $("viewListBtn").addEventListener("click", function () {
+        state.viewMode = "list";
+        renderList();
+      });
+      $("viewGridBtn").addEventListener("click", function () {
+        state.viewMode = "grid";
+        renderList();
+      });
+
+      /* ---------- 初期描画 ---------- */
+      (function init() {
+        var fmt = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric", weekday: "short" });
+        var parts = {};
+        fmt.formatToParts(new Date()).forEach(function (x) { parts[x.type] = x.value; });
+        $("todayLabel").textContent = parts.year + "年" + parts.month + "月" + parts.day + "日（" + parts.weekday + "）";
+        renderCatNav();
+        renderSideCats($("sideCats"));
+        renderSideCats($("sideCats2"));
+        renderRankTabs();
+        renderRanking($("rankList"));
+        renderRanking($("rankList2"));
+        renderReferrers();
+        renderFeed();
+        renderList();
+      })();
+    </script>
+  </body>
+</html>
