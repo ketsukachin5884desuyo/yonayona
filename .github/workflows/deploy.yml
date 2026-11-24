@@ -13,15 +13,20 @@ jobs:
       - name: Deploy site via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          server: ${{ secrets.FTP_SERVER}}
+          username: ${{ secrets.FTP_USERNAME}}
+          password: ${{ secrets.FTP_PASSWORD}}
           protocol: ftp
           port: 21
           local-dir: ./
           server-dir: ./
           exclude: |
+            .git
+            .git/**
+            **/.git
+            **/.git/**
             **/.git*
+            .github/**
             **/.github/**
             README.md
           log-level: standard
