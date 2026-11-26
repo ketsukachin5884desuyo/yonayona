@@ -477,7 +477,7 @@
                 <li><a href="/rss/doseiai.xml">RSS：同性愛・レズ</a></li>
                 <li><a href="/rss/taiken.xml">RSS：体験談</a></li>
               </ul>
-              <p class="about-text" style="margin-top:8px;"><a href="/archive/">月別アーカイブ：2026年11月（全10件）</a></p>
+              <p class="about-text" style="margin-top:8px;"><a href="/archive/">月別アーカイブ：2026年11月（全<span class="archive-count">13</span>件）</a></p>
             </div>
 
             <div class="widget">
@@ -573,7 +573,7 @@
                 <li><a href="/rss/doseiai.xml">RSS：同性愛・レズ</a></li>
                 <li><a href="/rss/taiken.xml">RSS：体験談</a></li>
               </ul>
-              <p class="about-text" style="margin-top:8px;"><a href="/archive/">月別アーカイブ：2026年11月（全10件）</a></p>
+              <p class="about-text" style="margin-top:8px;"><a href="/archive/">月別アーカイブ：2026年11月（全<span class="archive-count">13</span>件）</a></p>
             </div>
           </aside>
         </div>
@@ -912,6 +912,7 @@ summary: "コミカライズ100万部の話題から、更新ペースやファ�
       var state = { cat: "all", query: "", tag: "", shown: PAGE_SIZE, articleId: null, rankPeriod: "week", viewMode: "list" };
 
       var $ = function (id) { return document.getElementById(id); };
+      document.querySelectorAll(".archive-count").forEach(function (el) { el.textContent = ARTICLES.length; });
       function esc(s) {
         return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
