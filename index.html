@@ -928,6 +928,9 @@ summary: "コミカライズ100万部の話題から、更新ペースやファ�
           var okQ = !state.query || a.title.indexOf(state.query) !== -1 || a.excerpt.indexOf(state.query) !== -1;
           var okT = !state.tag || (TAGS[a.id] || []).indexOf(state.tag) !== -1;
           return okCat && okQ && okT;
+        }).sort(function (a, b) {
+          if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+          return b.id - a.id;
         });
       }
       function metaHtml(a, hot) {
@@ -1265,6 +1268,11 @@ summary: "コミカライズ100万部の話題から、更新ペースやファ�
         var m = /^#article-(\d+)$/.exec(location.hash);
         if (m) { var art = byId(Number(m[1])); if (art) openArticle(art.id); }
       })();
+      window.addEventListener("hashchange", function () {
+        var m = /^#article-(\d+)$/.exec(location.hash);
+        if (m) { var art = byId(Number(m[1])); if (art) openArticle(art.id); }
+        else if (!location.hash) { showList(); }
+      });
     </script>
   </body>
 </html>
