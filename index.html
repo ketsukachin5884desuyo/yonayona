@@ -289,6 +289,20 @@
       .pn-btn .ttl { font-size: 13px; font-weight: 700; line-height: 1.45; display: block; }
       .pn-btn[disabled] { opacity: .4; cursor: default; }
       .related { margin-top: 22px; }
+      .comments { margin-top: 24px; border-top: 2px solid var(--line); padding-top: 16px; }
+      .comments h2 { font-size: 16px; margin: 0 0 4px; }
+      .comments .c-notice { font-size: 12px; color: var(--ink-2); line-height: 1.6; margin: 0 0 12px; }
+      .comments .c-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+      .comments .c-item { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+      .comments .c-head { font-size: 12px; color: var(--ink-2); display: flex; gap: 8px; flex-wrap: wrap; }
+      .comments .c-head b { color: var(--ink); }
+      .comments .c-body { font-size: 14px; line-height: 1.7; margin-top: 4px; white-space: pre-line; overflow-wrap: anywhere; }
+      .comments .c-report { font-size: 11px; color: var(--ink-2); background: none; border: none; cursor: pointer; padding: 0; margin-top: 6px; text-decoration: underline; }
+      .comments .c-form { display: flex; flex-direction: column; gap: 8px; }
+      .comments .c-form input, .comments .c-form textarea { width: 100%; box-sizing: border-box; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: 14px; }
+      .comments .c-form textarea { min-height: 80px; resize: vertical; }
+      .comments .c-submit { background: var(--accent); color: var(--on-accent); border: none; border-radius: 6px; padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer; align-self: flex-start; }
+      .comments .c-msg { font-size: 13px; min-height: 18px; }
       .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
       @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
       .rel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; cursor: pointer; box-shadow: var(--shadow); }
@@ -1350,6 +1364,54 @@ summary: "「やはり綾波涼と二岡ちなみは至高」という声に多�
       function resBodyHtml(text) {
         return esc(text).replace(/&gt;&gt;(\d+)/g, '<span class="anchor">&gt;&gt;$1</span>');
       }
+      var COMMENTS_API = "https://yonayona-comments.ketsukachin5884.workers.dev";
+      function commentsEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function renderComments(articleId, list) {
+        var box = $("cList");
+        if (!box) return;
+        if (!list || !list.length) { box.innerHTML = '<p class="c-notice">まだコメントはありません。最初のコメントをどうぞ。</p>'; return; }
+        box.innerHTML = list.map(function (c) {
+          var d = new Date(c.created);
+          var when = d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+          return '<div class="c-item"><div class="c-head"><b>' + commentsEsc(c.name) + "</b><span>" + when + "</span></div>" +
+            '<div class="c-body">' + commentsEsc(c.body) + '</div>' +
+            '<button class="c-report" data-cid="' + c.id + '">通報する</button></div>';
+        }).join("");
+        var btns = box.querySelectorAll(".c-report");
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            fetch(COMMENTS_API + "/api/comments/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ article: articleId, id: b.getAttribute("data-cid") }) })
+              .then(function (r) { return r.json(); })
+              .then(function (j) { if (j.ok) { b.textContent = j.hidden ? "通報しました（非表示になりました）" : "通報しました"; b.disabled = true; } })
+              .catch(function () { b.textContent = "通報に失敗しました"; });
+          });
+        });
+      }
+      function loadComments(articleId) {
+        var box = $("cList");
+        if (!box) return;
+        box.innerHTML = '<p class="c-notice">読み込み中…</p>';
+        fetch(COMMENTS_API + "/api/comments?article=" + articleId)
+          .then(function (r) { return r.json(); })
+          .then(function (j) { renderComments(articleId, j.comments || []); })
+          .catch(function () { box.innerHTML = '<p class="c-notice">コメントを読み込めませんでした。</p>'; });
+      }
+      function submitComment(articleId) {
+        var nameEl = $("cName"), bodyEl = $("cBody"), msgEl = $("cMsg");
+        var body = bodyEl.value.trim();
+        if (!body) { msgEl.textContent = "コメントを入力してください。"; return; }
+        msgEl.textContent = "送信中…";
+        fetch(COMMENTS_API + "/api/comments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ article: articleId, name: nameEl.value.trim(), body: body }) })
+          .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+          .then(function (x) {
+            if (x.j.error) { msgEl.textContent = x.j.error; return; }
+            if (x.j.hidden) { msgEl.textContent = "投稿しましたが、内容に問題があるため自動で非表示になりました。"; }
+            else { msgEl.textContent = "投稿しました。"; }
+            bodyEl.value = "";
+            loadComments(articleId);
+          })
+          .catch(function () { msgEl.textContent = "送信に失敗しました。"; });
+      }
       function openArticle(id) {
         var a = byId(id);
         if (!a) return;
@@ -1376,8 +1438,18 @@ summary: "「やはり綾波涼と二岡ちなみは至高」という声に多�
             "』／実運用では元スレへのリンクをここに明記します。この記事はレイアウト確認用のサンプル記事です。実在のスレッドではありません。") + "</div>" +
           (a.topic ? '<div class="article-topic"><span class="topic-label">お題</span>' + resBodyHtml(a.topic.body) + "</div>" : "") +
           resHtml +
-          '<div class="share-row"><a class="hatena-btn" href="https://b.hatena.ne.jp/entry/s/yonayona.x.fc2.com/%23article-' + a.id + '" target="_blank" rel="noopener"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="はてなブックマーク" width="20" height="20" /> はてなブックマークで共有</a></div>';
+          '<div class="share-row"><a class="hatena-btn" href="https://b.hatena.ne.jp/entry/s/yonayona.x.fc2.com/%23article-' + a.id + '" target="_blank" rel="noopener"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="はてなブックマーク" width="20" height="20" /> はてなブックマークで共有</a></div>' +
+          '<section class="comments"><h2>コメント</h2>' +
+          '<p class="c-notice">誹謗中傷・脅迫・個人情報を含むコメントは、運営判断で削除します。自動で非表示になる場合もあります。通報ボタンから運営へ知らせることもできます。</p>' +
+          '<div class="c-list" id="cList"></div>' +
+          '<div class="c-form"><input id="cName" type="text" maxlength="20" placeholder="名前（任意・未入力なら名無しさん）" />' +
+          '<textarea id="cBody" maxlength="500" placeholder="コメントを書く（500文字以内）"></textarea>' +
+          '<button class="c-submit" id="cSubmit" type="button">コメントを投稿</button>' +
+          '<p class="c-msg" id="cMsg"></p></div></section>';
         bindTags($("articleBox"));
+        loadComments(a.id);
+        var sub = $("cSubmit");
+        if (sub) sub.addEventListener("click", function () { submitComment(a.id); });
         renderPn(a);
         renderRelated(a);
         $("listView").hidden = true;
