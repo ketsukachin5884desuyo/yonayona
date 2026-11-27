@@ -1055,7 +1055,7 @@ summary: "「昔の方がよかった」という声に対し、「外見は良�
         var items = excludePickup ? list.filter(function (a) { return !a.pickup; }) : list;
         $("listTitle").textContent = state.query ? "「" + state.query + "」の検索結果"
           : (state.cat === "all" ? "新着記事" : catLabel(state.cat) + "の記事");
-        $("listCount").textContent = "全" + list.length + "件";
+        $("listCount").textContent = "全" + items.length + "件";
         var ti = $("tagInfo");
         if (state.tag) {
           ti.innerHTML = '<p style="margin:0 0 10px;font-size:13px;">タグ「<b>#' + esc(state.tag) + '</b>」で絞り込み中　<span class="tag-clear" id="tagClear">絞り込みを解除</span></p>';
