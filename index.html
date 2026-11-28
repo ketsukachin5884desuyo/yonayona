@@ -503,13 +503,7 @@
                 <li><a href="https://5ch-echiechi.doorblog.jp/" target="_blank" rel="noopener">5chえちえち</a><span class="link-note">R-18系5chまとめの大手</span></li>
                 <li><a href="https://2ch-ero-report.blog.jp/" target="_blank" rel="noopener">2chエロ砲</a><span class="link-note">R-18スレ＋ニュースのまとめ</span></li>
               </ul>
-              <p class="about-text" style="margin-top:8px;">相互リンク募集中。アンテナへの登録と相互リンクが、この種のサイトの集客の基本動作です（ひな形用の欄）。</p>
-            </div>
-
-            <div class="widget">
-              <h3>アクセスランキング（流入元）</h3>
-              <ol class="ref-list" id="refList"></ol>
-              <p class="about-text" style="margin-top:8px;">流入元を公開すると、相互リンク先への送客と人気アピールを兼ねられます（数値はひな形用のサンプル表示）。</p>
+              <p class="about-text" style="margin-top:8px;">相互リンク募集中。アンテナへの登録と相互リンクが、この種のサイトの集客の基本動作です。</p>
             </div>
 
             <div class="widget">
@@ -1193,13 +1187,6 @@ comments: [
       };
       var VIEWS_DAY = { 12: 0, 14: 0, 15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0, 26: 0, 27: 0, 28: 0 };
       var VIEWS_WEEK = { 12: 0, 14: 0, 15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0, 26: 0, 27: 0, 28: 0 };
-      var REFERRERS = [
-        { name: "Google検索", n: "38%" },
-        { name: "にゅーもふ", n: "21%" },
-        { name: "エログちゃんねる", n: "12%" },
-        { name: "にゅーぷる", n: "9%" },
-        { name: "X（旧Twitter）", n: "7%" }
-      ];
       var NEW_IDS = ARTICLES.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3).map(function (a) { return a.id; });
 
       /* ---------- 状態 ---------- */
@@ -1340,17 +1327,6 @@ comments: [
           });
         });
       }
-      function renderReferrers() {
-        var el = $("refList");
-        if (!el) return;
-        el.innerHTML = "";
-        REFERRERS.forEach(function (r, i) {
-          var li = document.createElement("li");
-          li.innerHTML = '<span class="ref-name">' + (i + 1) + ". " + esc(r.name) + '</span><span class="ref-n">' + esc(r.n) + "</span>";
-          el.appendChild(li);
-        });
-      }
-
       /* ---------- 新着フィード（アンテナ風・タイトル一覧） ---------- */
       function renderFeed() {
         var items = ARTICLES.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 6);
@@ -1617,7 +1593,6 @@ comments: [
         renderRankTabs();
         renderRanking($("rankList"));
         renderRanking($("rankList2"));
-        renderReferrers();
         renderFeed();
         renderList();
         var m = /^#article-(\d+)$/.exec(location.hash);
