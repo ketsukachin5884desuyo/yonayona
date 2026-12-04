@@ -212,6 +212,15 @@
       .ad-slot .ad-size { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 2px; }
       .ad-slot p { margin: 2px 0 0; font-size: 11.5px; }
 
+      /* ---------- Loki指定広告（ad-stir） ---------- */
+      .loki-ad { text-align: center; margin: 14px 0 4px; }
+      .loki-ad-pc { display: block; }
+      .loki-ad-sp { display: none; }
+      @media (max-width: 860px) {
+        .loki-ad-pc { display: none; }
+        .loki-ad-sp { display: block; }
+      }
+
       /* ---------- サイドバー ---------- */
       .sidebar { display: grid; gap: 20px; }
       .widget { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; box-shadow: var(--shadow); }
@@ -586,6 +595,28 @@
           <a href="/archive/">月別アーカイブ</a>
         </div>
         <p>© 2026 夜な夜な速報</p>
+        <div class="loki-ad loki-ad-pc">
+          <script type="text/javascript">
+          var adstir_vars = {
+            ver: "4.0",
+            app_id: "MEDIA-e12ff85b",
+            ad_spot: 1,
+            center: false
+          };
+          </script>
+          <script type="text/javascript" src="https://js.ad-stir.com/js/adstir.js"></script>
+        </div>
+        <div class="loki-ad loki-ad-sp">
+          <script type="text/javascript">
+          var adstir_vars = {
+            ver: "4.0",
+            app_id: "MEDIA-9b38d3a6",
+            ad_spot: 1,
+            center: false
+          };
+          </script>
+          <script type="text/javascript" src="https://js.ad-stir.com/js/adstir.js"></script>
+        </div>
       </div>
     </footer>
 
