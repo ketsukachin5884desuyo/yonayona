@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="夜な夜な速報のよくある質問。記事の出典、検索方法、コメント、削除依頼について。" />
+    <link rel="icon" href="data:," />
+    <title>よくある質問｜夜な夜な速報</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #3B1230;
+        --bg-deep: #20081A;
+        --surface: #281021;
+        --surface-2: #35172D;
+        --ink: #F0D0E8;
+        --ink-2: #CE9CC0;
+        --line: #5A2B4D;
+        --accent: #FF3F9E;
+        --accent-ink: #FF6FB4;
+        --accent-soft: rgba(255, 63, 158, .13);
+        --head-bg: #1C0716;
+        --head-ink: #F0D0E8;
+        --on-accent: #2B0A1E;
+        --shadow: 0 2px 10px rgba(10, 2, 8, .45);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; background: var(--bg-deep); color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+        font-size: 15px; line-height: 1.75;
+      }
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        background:
+          radial-gradient(ellipse 55% 38% at 12% -4%, rgba(255, 63, 158, .22), transparent 62%),
+          radial-gradient(ellipse 46% 32% at 88% 2%, rgba(168, 90, 136, .20), transparent 60%),
+          linear-gradient(180deg, #2A0B21 0%, #3B1230 34%, #33102A 68%, #260B20 100%);
+      }
+      a { color: var(--accent-ink); }
+      img { display: block; max-width: 100%; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 14px; }
+      .notice-bar {
+        background: var(--accent-soft); color: var(--ink);
+        border-bottom: 1px solid var(--line);
+        font-size: 12.5px; text-align: center; padding: 7px 14px;
+      }
+      .notice-bar b { color: var(--accent-ink); }
+      .site-banner img { width: 100%; height: auto; display: block; max-height: 220px; object-fit: cover; object-position: center 25%; }
+      .site-head {
+        background: var(--head-bg); color: var(--head-ink);
+        box-shadow: 0 1px 0 rgba(255, 63, 158, .35), 0 12px 36px rgba(255, 63, 158, .07);
+      }
+      .head-main { display: flex; align-items: center; padding: 16px 0 18px; }
+      .logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--head-ink); }
+      .logo-name { font-size: 30px; font-weight: 900; letter-spacing: .02em; line-height: 1.1; }
+      .logo-name .neon {
+        color: var(--accent);
+        text-shadow: 0 0 6px rgba(255, 63, 158, .85), 0 0 18px rgba(255, 63, 158, .5), 0 0 36px rgba(255, 63, 158, .3);
+      }
+      .logo-sub { font-size: 12px; color: var(--ink-2); }
+      .crumb { font-size: 12.5px; color: var(--ink-2); margin: 16px 0 10px; }
+      .crumb a { color: var(--accent-ink); }
+      .crumb .sep { margin: 0 6px; }
+      .crumb .cur { color: var(--ink); font-weight: 700; }
+      .page { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 20px 8px; box-shadow: var(--shadow); margin-bottom: 16px; }
+      .page h1 { font-size: 24px; line-height: 1.55; font-weight: 900; margin: 8px 0 10px; background: var(--surface-2); border-left: 5px solid var(--accent); border-radius: 6px; padding: 12px 14px; }
+      .page h2 { font-size: 16px; font-weight: 900; margin: 22px 0 6px; color: var(--ink); border-left: 4px solid var(--accent); padding-left: 10px; }
+      .page p { margin: 0 0 10px; font-size: 14.5px; }
+      .faq-q { font-weight: 900; font-size: 15px; margin: 18px 0 4px; }
+      .faq-q::before { content: "Q. "; color: var(--accent); }
+      .faq-a { margin: 0 0 10px; font-size: 14.5px; }
+      .faq-a::before { content: "A. "; color: var(--accent-ink); font-weight: 700; }
+      @media (max-width: 560px) { .page h1 { font-size: 20px; } .page { padding: 16px 14px 6px; } }
+      footer { background: var(--head-bg); color: var(--ink-2); margin-top: 10px; border-top: 1px solid rgba(255, 63, 158, .25); }
+      .foot-inner { padding: 26px 0 30px; font-size: 12.5px; }
+      .foot-name { color: var(--head-ink); font-weight: 900; font-size: 16px; margin-bottom: 6px; }
+      .foot-inner p { margin: 0 0 8px; }
+      .foot-links { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+      .loki-ad { text-align: center; margin: 14px 0 4px; }
+      .loki-ad-pc { display: block; }
+      .loki-ad-sp { display: none; }
+      @media (max-width: 860px) {
+        .loki-ad-pc { display: none; }
+        .loki-ad-sp { display: block; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="notice-bar">このサイトはアダルトな話題を扱うまとめサイトです。<b>18歳未満の方は閲覧できません。</b></div>
+    <header class="site-head">
+      <div class="site-banner"><img src="assets/yonayona-banner-final.jpg" alt="夜な夜な速報" /></div>
+      <div class="wrap">
+        <div class="head-main">
+          <a class="logo" href="/">
+            <span class="logo-name">夜な<span class="neon">夜な</span>速報</span>
+            <span class="logo-sub">夜の話題まとめ — AV・風俗・体験談</span>
+          </a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a><span class="sep">›</span><span class="cur">よくある質問</span></nav>
+      <article class="page">
+        <h1>よくある質問</h1>
+        <p class="faq-q">このサイトは何ですか？</p>
+        <p class="faq-a">夜の話題を扱う掲示板のスレッドを、カテゴリ別に読みやすくまとめたアダルト向けまとめサイトです。記事はすべて実在のスレッドがもとで、元スレへのリンクを各記事に明記しています。</p>
+        <p class="faq-q">18歳未満でも見られますか？</p>
+        <p class="faq-a">いいえ。18歳未満の方は閲覧できません。</p>
+        <p class="faq-q">記事の内容は本当のことですか？</p>
+        <p class="faq-a">掲示板の書き込みをそのまままとめたもので、内容の真実性は保証していません。あくまで読み物としてお楽しみください。</p>
+        <p class="faq-q">記事はどうやって探せますか？</p>
+        <p class="faq-a">ページ上部の検索欄で記事タイトルを検索できます。カテゴリ別の絞り込み、人気記事ランキング、月別アーカイブ、RSSもあります。</p>
+        <p class="faq-q">新着記事はどうやって知ることができますか？</p>
+        <p class="faq-a">RSSを用意しています（全カテゴリ・カテゴリ別）。月別アーカイブから過去の記事も探せます。</p>
+        <p class="faq-q">コメントはできますか？</p>
+        <p class="faq-a">はい。各記事の下のコメント欄から投稿できます。誹謗中傷や個人情報を含むコメントは、運営の判断で削除します。</p>
+        <p class="faq-q">削除してほしい記事やレスがあります。</p>
+        <p class="faq-a">該当記事のコメント欄からお知らせください。内容を確認次第、速やかに対応します。</p>
+        <p class="faq-q">相互リンクは募集していますか？</p>
+        <p class="faq-a">はい。トップページの「お勧めサイト（相互リンク）」をご覧ください。</p>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap foot-inner">
+        <div class="foot-name">夜な夜な速報</div>
+        <p>夜の話題を集めたアダルト向けまとめサイトです。掲載中の記事はすべて実在の掲示板スレッドをもとにしたもので、元スレへのリンクを明記しています。</p>
+        <p>18歳未満の方は閲覧できません。各サービスの利用には、それぞれの利用規約と年齢条件が適用されます。</p>
+        <div class="foot-links">
+          <a href="/rss/index.xml">RSS（全カテゴリ）</a>
+          <a href="/archive/">月別アーカイブ</a>
+          <a href="/about.html">サイトについて</a>
+          <a href="/privacy.html">プライバシーポリシー</a>
+          <a href="/faq.html">よくある質問</a>
+        </div>
+        <p>© 2026 夜な夜な速報</p>
+        <div class="loki-ad loki-ad-pc">
+          <script type="text/javascript">
+          var adstir_vars = {
+            ver: "4.0",
+            app_id: "MEDIA-e12ff85b",
+            ad_spot: 1,
+            center: false
+          };
+          </script>
+          <script type="text/javascript" src="https://js.ad-stir.com/js/adstir.js"></script>
+        </div>
+        <div class="loki-ad loki-ad-sp">
+          <script type="text/javascript">
+          var adstir_vars = {
+            ver: "4.0",
+            app_id: "MEDIA-9b38d3a6",
+            ad_spot: 1,
+            center: false
+          };
+          </script>
+          <script type="text/javascript" src="https://js.ad-stir.com/js/adstir.js"></script>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

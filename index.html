@@ -260,6 +260,12 @@
         padding: 8px 14px; font-weight: 700; cursor: pointer; color: var(--ink); margin-bottom: 14px;
       }
       .back-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      /* ---------- パンくず ---------- */
+      .crumb { font-size: 12.5px; color: var(--ink-2); margin-bottom: 10px; overflow-wrap: anywhere; }
+      .crumb .crumb-link { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--accent-ink); }
+      .crumb .crumb-link:hover { color: var(--ink); }
+      .crumb .crumb-sep { margin: 0 6px; color: var(--ink-2); }
+      .crumb .crumb-cur { color: var(--ink); font-weight: 700; }
       .article { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 20px 8px; box-shadow: var(--shadow); }
       .article h1 { font-size: 24px; line-height: 1.55; font-weight: 900; margin: 8px 0 10px; background: var(--surface-2); border-left: 5px solid var(--accent); border-radius: 6px; padding: 12px 14px; }
       @media (max-width: 560px) { .article h1 { font-size: 20px; } .article { padding: 16px 14px 6px; } }
@@ -518,6 +524,7 @@
             <div class="widget">
               <h3>このサイトについて</h3>
               <p class="about-text">夜の話題を扱う掲示板のスレッドを、カテゴリ別に読みやすくまとめるアダルト向けまとめサイトです。掲載中の記事はすべて実在のスレッドをもとにしたもので、元スレへのリンクを明記しています。</p>
+              <p class="about-text" style="margin-top:8px;"><a href="/about.html">サイトについて</a> ・ <a href="/privacy.html">プライバシーポリシー</a> ・ <a href="/faq.html">よくある質問</a></p>
             </div>
 
           </aside>
@@ -528,6 +535,7 @@
       <div id="articleView" hidden>
         <div class="layout">
           <div>
+            <nav class="crumb" id="crumb" aria-label="パンくず"></nav>
             <button class="back-btn" id="backBtn" type="button">← 記事一覧にもどる</button>
             <article class="article" id="articleBox"></article>
             <div class="ad-slot" aria-label="広告枠サンプル">
@@ -593,6 +601,9 @@
         <div class="foot-links">
           <a href="/rss/index.xml">RSS（全カテゴリ）</a>
           <a href="/archive/">月別アーカイブ</a>
+          <a href="/about.html">サイトについて</a>
+          <a href="/privacy.html">プライバシーポリシー</a>
+          <a href="/faq.html">よくある質問</a>
         </div>
         <p>© 2026 夜な夜な速報</p>
         <div class="loki-ad loki-ad-pc">
@@ -1916,9 +1927,29 @@ comments: [
         if (sub) sub.addEventListener("click", function () { submitComment(a.id); });
         renderPn(a);
         renderRelated(a);
+        renderCrumb(a);
         $("listView").hidden = true;
         $("articleView").hidden = false;
         window.scrollTo({ top: 0 });
+      }
+      function renderCrumb(a) {
+        var crumb = $("crumb");
+        crumb.innerHTML = "";
+        var top = document.createElement("span");
+        top.className = "crumb-link"; top.textContent = "トップ";
+        top.addEventListener("click", function () { showList(); window.scrollTo({ top: 0 }); });
+        var sep1 = document.createElement("span");
+        sep1.className = "crumb-sep"; sep1.textContent = "›";
+        var cat = document.createElement("span");
+        cat.className = "crumb-link"; cat.textContent = catLabel(a.cat);
+        cat.addEventListener("click", function () { setCategory(a.cat); });
+        var sep2 = document.createElement("span");
+        sep2.className = "crumb-sep"; sep2.textContent = "›";
+        var cur = document.createElement("span");
+        cur.className = "crumb-cur"; cur.textContent = a.title;
+        crumb.appendChild(top); crumb.appendChild(sep1);
+        crumb.appendChild(cat); crumb.appendChild(sep2);
+        crumb.appendChild(cur);
       }
       function renderPn(a) {
         var idx = ARTICLES.indexOf(a);
