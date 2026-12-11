@@ -3,66 +3,70 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>バナー表示テスト</title>
+<title>バナー表示テスト2</title>
 <style>
   body { font-family: sans-serif; background: #20081A; color: #F0D0E8; padding: 16px; }
   .box { border: 1px solid #5A2B4D; border-radius: 8px; padding: 12px; margin: 16px 0; text-align: center; }
   pre { white-space: pre-wrap; word-break: break-all; background: #281021; padding: 12px; border-radius: 8px; font-size: 12px; }
+  img { max-width: 100%; height: auto; }
 </style>
 <script>
-  window.__errors = [];
-  window.addEventListener("error", function (e) {
-    window.__errors.push("error: " + (e.message || "") + " @ " + (e.filename || "") + ":" + (e.lineno || ""));
-  }, true);
-  window.addEventListener("unhandledrejection", function (e) {
-    window.__errors.push("unhandledrejection: " + (e.reason && (e.reason.message || e.reason)));
-  });
+  window.__results = [];
+  function log(s) { window.__results.push(s); }
 </script>
 </head>
 <body>
-<h1>バナー表示テスト</h1>
+<h1>バナー表示テスト2</h1>
 
 <div class="box">
-  <p>テスト1：ウィジェット形式（1個だけ）</p>
+  <p>テスト1：ウィジェット形式バナー</p>
   <ins class="widget-banner" style="background:transparent"></ins><script class="widget-banner-script" src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2248_300_250"></script>
 </div>
 
 <div class="box">
-  <p>テスト2：ウィジェット形式（2個目・常設）</p>
-  <ins class="widget-banner" style="background:transparent"></ins><script class="widget-banner-script" src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=67_300_250"></script>
+  <p>テスト2：DMMバナー画像（静的）</p>
+  <img src="https://pics.dmm.co.jp/af/a_digital_26nenmatu/300_250.gif" alt="DMMバナー画像" width="300" height="250" onload="log('img pics.dmm.co.jp バナー: OK')" onerror="log('img pics.dmm.co.jp バナー: 失敗')" />
 </div>
 
 <div class="box">
-  <p>テスト3：静的画像＋リンク（JSなし）</p>
-  <a href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Ffeature%2Fhalf%2F&af_id=erokatsucom-005&ch=banner&ch_id=2248_300_250" target="_blank" rel="sponsored noopener"><img src="https://pics.dmm.co.jp/af/a_digital_26nenmatu/300_250.gif" alt="年末年始50%OFFキャンペーン" width="300" height="250" /></a>
+  <p>テスト3：DMMパッケージ画像（静的）</p>
+  <img src="https://pics.dmm.co.jp/digital/video/fway00116/fway00116pl.jpg" alt="パッケージ画像" width="300" onload="log('img pics.dmm.co.jp パッケージ: OK')" onerror="log('img pics.dmm.co.jp パッケージ: 失敗')" />
 </div>
 
-<h2>診断結果（3秒後に表示）</h2>
+<div class="box">
+  <p>テスト4：はてなボタン画像（他社）</p>
+  <img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="はてな" width="40" onload="log('img b.st-hatena.com: OK')" onerror="log('img b.st-hatena.com: 失敗')" />
+</div>
+
+<div class="box">
+  <p>テスト5：Wikimedia画像（中立）</p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Placeholder_view_vector.svg/200px-Placeholder_view_vector.svg.png" alt="wikimedia" width="200" onload="log('img upload.wikimedia.org: OK')" onerror="log('img upload.wikimedia.org: 失敗')" />
+</div>
+
+<h2>診断結果（4秒後に表示）</h2>
 <pre id="diag">計測中…</pre>
 
 <script>
+  // widget-view スクリプト単体の読み込みテスト
+  var s = document.createElement("script");
+  s.src = "https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=67_300_250";
+  s.onload = function () { log("script widget-view.dmm.co.jp: OK"); };
+  s.onerror = function () { log("script widget-view.dmm.co.jp: 失敗"); };
+  document.body.appendChild(s);
+
+  fetch("https://widget-api.dmm.co.jp/api/v1/banner/2248_300_250")
+    .then(function (r) { log("fetch widget-api.dmm.co.jp: HTTP " + r.status); })
+    .catch(function (e) { log("fetch widget-api.dmm.co.jp: 失敗 (" + e.message + ")"); });
+
+  fetch("https://api.github.com/zen")
+    .then(function (r) { log("fetch api.github.com: HTTP " + r.status); })
+    .catch(function (e) { log("fetch api.github.com: 失敗 (" + e.message + ")"); });
+
   setTimeout(function () {
-    var lines = [];
-    var scripts = document.querySelectorAll(".widget-banner-script");
-    var insList = document.querySelectorAll("ins.widget-banner");
-    lines.push("widget-banner-script の数: " + scripts.length);
-    lines.push("ins.widget-banner の数: " + insList.length);
-    insList.forEach(function (ins, i) {
-      lines.push("ins[" + i + "] 子要素数: " + ins.childElementCount + " / innerHTML長: " + ins.innerHTML.length);
-    });
-    lines.push("エラー: " + (window.__errors.length ? window.__errors.join(" | ") : "なし"));
-    document.getElementById("diag").textContent = lines.join("\n");
-    fetch("https://widget-api.dmm.co.jp/api/v1/banner/2248_300_250")
-      .then(function (r) { return r.text().then(function (t) { return r.status + " " + t.slice(0, 200); }); })
-      .then(function (s) {
-        lines.push("widget-api fetch: " + s);
-        document.getElementById("diag").textContent = lines.join("\n");
-      })
-      .catch(function (err) {
-        lines.push("widget-api fetch 失敗: " + err.message);
-        document.getElementById("diag").textContent = lines.join("\n");
-      });
-  }, 3000);
+    var ins = document.querySelector("ins.widget-banner");
+    log("ins子要素数: " + (ins ? ins.childElementCount : "なし"));
+    document.getElementById("diag").textContent = window.__results.join("\n");
+  }, 4000);
 </script>
 </body>
 </html>
