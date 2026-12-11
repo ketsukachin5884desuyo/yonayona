@@ -507,6 +507,34 @@
         .to-top svg { width: 20px; height: 20px; fill: currentColor; }
         .to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
       }
+
+      /* ---------- アフィリエイト広告（DMM） ---------- */
+      .ad-banner { text-align: center; margin: 18px 0; }
+      .ad-banner.side-ad { margin: 0; }
+      .ad-banner .ad-label { font-size: 10.5px; letter-spacing: .25em; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+      .ad-rotator { position: relative; width: 300px; height: 250px; margin: 0 auto; }
+      .ad-slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+      .ad-slide.active { opacity: 1; pointer-events: auto; }
+      .ad-pc { display: block; }
+      .ad-sp { display: none; }
+      @media (max-width: 860px) {
+        .ad-pc { display: none; }
+        .ad-sp { display: block; }
+      }
+      /* ---------- 関連作品（アフィリエイト） ---------- */
+      .works { margin-top: 24px; border-top: 2px solid var(--line); padding-top: 16px; }
+      .works h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+      .pr-tag { background: var(--chip); color: var(--ink-2); font-size: 10.5px; font-weight: 700; border-radius: 3px; padding: 1px 6px; letter-spacing: .1em; }
+      .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .work-card { display: block; text-decoration: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      .work-card:hover { border-color: var(--accent); }
+      .work-card img { width: 100%; aspect-ratio: 800 / 538; object-fit: cover; }
+      .work-title { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--ink); padding: 8px 10px 0; }
+      .work-price { display: block; font-size: 12.5px; font-weight: 900; color: var(--accent-ink); padding: 2px 10px 10px; }
+      @media (max-width: 560px) {
+        .works-grid { grid-template-columns: 1fr; }
+        .work-card { max-width: 340px; margin: 0 auto; width: 100%; }
+      }
     </style>
   </head>
   <body>
@@ -580,10 +608,10 @@
               <button class="more-btn" id="moreBtn" type="button">もっと見る</button>
             </section>
 
-            <div class="ad-slot" aria-label="広告枠サンプル">
-              <div class="ad-label">AD</div>
-              <div class="ad-size">広告枠サンプル（記事下・728×90 / スマホ 320×100）</div>
-              <p>アフィリエイト広告の掲載位置を確認するための見本枠です</p>
+            <div class="ad-banner" data-expires="2027-01-22">
+              <div class="ad-label">PR</div>
+              <div class="ad-pc"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2248_728_90" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
+              <div class="ad-sp"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2248_300_250" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
             </div>
           </div>
 
@@ -594,10 +622,13 @@
               <ol class="rank-list" id="rankList"></ol>
             </div>
 
-            <div class="ad-slot side-ad" aria-label="広告枠サンプル">
-              <div class="ad-label">AD</div>
-              <div class="ad-size">広告枠サンプル（300×250）</div>
-              <p>サイドバー上部の掲載位置見本です</p>
+            <div class="ad-banner side-ad">
+              <div class="ad-label">PR</div>
+              <div class="ad-rotator">
+                <div class="ad-slide" data-expires="2027-01-22"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2248_300_250" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
+                <div class="ad-slide" data-expires="2026-12-18"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2247_300_250" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
+                <div class="ad-slide" data-expires="2026-12-21"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2228_300_250" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
+              </div>
             </div>
 
             <div class="widget">
@@ -645,10 +676,10 @@
             <nav class="crumb" id="crumb" aria-label="パンくず"></nav>
             <button class="back-btn" id="backBtn" type="button">← 記事一覧にもどる</button>
             <article class="article" id="articleBox"></article>
-            <div class="ad-slot" aria-label="広告枠サンプル">
-              <div class="ad-label">AD</div>
-              <div class="ad-size">広告枠サンプル（記事下・728×90 / スマホ 320×100）</div>
-              <p>記事ページ下部の掲載位置見本です</p>
+            <div class="ad-banner" data-expires="2027-01-22">
+              <div class="ad-label">PR</div>
+              <div class="ad-pc"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2248_728_90" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
+              <div class="ad-sp"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2248_300_250" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
             </div>
             <nav class="pn-nav" aria-label="前後の記事">
               <button class="pn-btn prev" id="prevBtn" type="button"></button>
@@ -666,10 +697,13 @@
               <div class="rank-tabs" id="rankTabs2"></div>
               <ol class="rank-list" id="rankList2"></ol>
             </div>
-            <div class="ad-slot side-ad" aria-label="広告枠サンプル">
-              <div class="ad-label">AD</div>
-              <div class="ad-size">広告枠サンプル（300×250）</div>
-              <p>サイドバー上部の掲載位置見本です</p>
+            <div class="ad-banner side-ad">
+              <div class="ad-label">PR</div>
+              <div class="ad-rotator">
+                <div class="ad-slide" data-expires="2027-01-22"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2248_300_250" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
+                <div class="ad-slide" data-expires="2026-12-18"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2247_300_250" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
+                <div class="ad-slide" data-expires="2026-12-21"><ins class="dmm-widget-placement" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec" style="background:transparent"></ins><script src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=erokatsucom-005&banner_id=2228_300_250" class="dmm-widget-scripts" data-id="67e2be5e35cddf1d6a4bc1e83a7dc9ec"></script></div>
+              </div>
             </div>
             <div class="widget">
               <h3>カテゴリ</h3>
@@ -1353,6 +1387,12 @@ title: "miru",
 excerpt: "AV女優miruのスレ。主演ドラマの話題から、VR作品の感想、新作のレビューまで、ファンの声が集まった。",
 date: "2026/12/03 15:30", views: 0, board: "AV女優板", thread: "miru",
 source: "https://mercury.bbspink.com/test/read.cgi/avideo2/1721577451/",
+worksTitle: "miruの作品",
+works: [
+{ title: "アナタの五感を刺激するmiruのシコシコサポートラグジュアリー 脳をエロスで満たす5つの完全主観、ASMR耳元淫語勃起シチュエーション", price: "150円", img: "https://pics.dmm.co.jp/digital/video/sone00289/sone00289pl.jpg", url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fav%2Fcontent%2F%3Fid%3Dsone00289&af_id=erokatsucom-005&ch=search_link&ch_id=package_text" },
+{ title: "同窓会の夜、酔った勢いで懐かしの母校へ 俺のことをずっと好きだった2人の幼馴染と 一夜限りの奪い合い背徳不倫 西宮ゆめ miru", price: "500円", img: "https://pics.dmm.co.jp/digital/video/sone00517/sone00517pl.jpg", url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fav%2Fcontent%2F%3Fid%3Dsone00517&af_id=erokatsucom-005&ch=search_link&ch_id=package_text" },
+{ title: "S1 PRECIOUS GIRLS 2024 オールスター24名大集合ハーレムアイランドSpecial", price: "150円", img: "https://pics.dmm.co.jp/digital/video/sone00560/sone00560pl.jpg", url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fav%2Fcontent%2F%3Fid%3Dsone00560&af_id=erokatsucom-005&ch=search_link&ch_id=package_text" },
+],
 topic: { n: 1, body: "スレなし" },
 comments: [
 { n: 2, body: ">>1\n乙\nだけどどうせたてるならペヤングmiruでお願いしたかった" },
@@ -1580,6 +1620,12 @@ title: "石川澪 part.28",
 excerpt: "石川澪のスレ。半年近く新作が出ない休止期間、海外イベント、整形論争、引退作の話まで、ファンの本音が集まった。",
 date: "2026/12/04 17:00", views: 0, board: "AV女優板", thread: "石川澪 part.28",
 source: "https://mercury.bbspink.com/test/read.cgi/avideo2/1792527948/",
+worksTitle: "石川澪の作品",
+works: [
+{ title: "終電逃して泊まることになったバイト先の先輩の部屋で一晩中…石川澪", price: "500円", img: "https://pics.dmm.co.jp/digital/video/fway00116/fway00116pl.jpg", url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fav%2Fcontent%2F%3Fid%3Dfway00116&af_id=erokatsucom-005&ch=search_link&ch_id=package_text" },
+{ title: "日曜の朝、隣に引っ越してきた彼女が挨拶に来て… 石川澪", price: "500円", img: "https://pics.dmm.co.jp/digital/video/fway00102/fway00102pl.jpg", url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fav%2Fcontent%2F%3Fid%3Dfway00102&af_id=erokatsucom-005&ch=search_link&ch_id=package_text" },
+{ title: "べっぴんなのに厨二病 彼女の部屋で… 石川澪", price: "500円", img: "https://pics.dmm.co.jp/digital/video/fway00091/fway00091pl.jpg", url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fav%2Fcontent%2F%3Fid%3Dfway00091&af_id=erokatsucom-005&ch=search_link&ch_id=package_text" },
+],
 topic: { n: 57, body: "とりあえずベスト作品出してそれ以降はどうするのかな\n流石に半年近く何も発売しないことはないんだろうし\n河北の再デビューの時にやってた旧作のリマスター＋未公開シーン＋振り返りインタビュー希望" },
 comments: [
 { n: 67, body: "半年待つ位なんだ\n七沢みあも新法の影響で半年くらい止まったぞ…と思って調べた\nら抜けたのは3カ月だけだった。\nあの倍の期間お預け食らうのは長いな。\n昨日撮影したなら出るのは最短で4月2日か…" },
@@ -2056,6 +2102,7 @@ comments: [
             "』／実運用では元スレへのリンクをここに明記します。この記事はレイアウト確認用のサンプル記事です。実在のスレッドではありません。") + "</div>" +
           (a.topic ? '<div class="article-topic"><span class="topic-label">お題</span>' + resBodyHtml(a.topic.body) + "</div>" : "") +
           resHtml +
+          worksHtml(a) +
           '<div class="share-row"><a class="hatena-btn" href="https://b.hatena.ne.jp/entry/s/yonayona.x.fc2.com/%23article-' + a.id + '" target="_blank" rel="noopener"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="はてなブックマーク" width="20" height="20" /> はてなブックマークで共有</a></div>' +
           '<section class="comments"><h2>コメント</h2>' +
           '<p class="c-notice">誹謗中傷・脅迫・個人情報を含むコメントは、運営判断で削除します。自動で非表示になる場合もあります。通報ボタンから運営へ知らせることもできます。</p>' +
@@ -2074,6 +2121,16 @@ comments: [
         $("listView").hidden = true;
         $("articleView").hidden = false;
         window.scrollTo({ top: 0 });
+      }
+      function worksHtml(a) {
+        if (!a.works || !a.works.length) return "";
+        return '<section class="works"><h2>' + esc(a.worksTitle || "関連作品") + ' <span class="pr-tag">PR</span></h2><div class="works-grid">' +
+          a.works.map(function (w) {
+            return '<a class="work-card" href="' + esc(w.url) + '" target="_blank" rel="sponsored noopener">' +
+              '<img src="' + esc(w.img) + '" alt="" loading="lazy" />' +
+              '<span class="work-title">' + esc(w.title) + "</span>" +
+              '<span class="work-price">' + esc(w.price) + "</span></a>";
+          }).join("") + "</div></section>";
       }
       function renderCrumb(a) {
         var crumb = $("crumb");
@@ -2242,6 +2299,34 @@ comments: [
         else toTopBtn.classList.remove("show");
       }, { passive: true });
       toTopBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      /* ---------- 広告バナーのフェード切り替え（期限切れは除外） ---------- */
+      (function initAdRotators() {
+        var now = new Date();
+        document.querySelectorAll("[data-expires]").forEach(function (el) {
+          if (!el.classList.contains("ad-slide") &&
+              new Date(el.getAttribute("data-expires") + "T23:59:59+09:00") < now) {
+            el.remove();
+          }
+        });
+        document.querySelectorAll(".ad-rotator").forEach(function (box) {
+          var slides = Array.prototype.slice.call(box.querySelectorAll(".ad-slide")).filter(function (s) {
+            var exp = s.getAttribute("data-expires");
+            if (exp && new Date(exp + "T23:59:59+09:00") < now) { s.remove(); return false; }
+            return true;
+          });
+          if (!slides.length) { var wrap = box.closest(".ad-banner"); if (wrap) wrap.remove(); return; }
+          var i = 0;
+          slides[0].classList.add("active");
+          if (slides.length < 2) return;
+          setInterval(function () {
+            if (document.hidden) return;
+            slides[i].classList.remove("active");
+            i = (i + 1) % slides.length;
+            slides[i].classList.add("active");
+          }, 5000);
+        });
+      })();
 
       /* ---------- 初期描画 ---------- */
       (function init() {
