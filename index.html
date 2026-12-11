@@ -413,6 +413,100 @@
       .analysis-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
       .analysis-list b { color: var(--ink); }
       .analysis-list .adopt { color: var(--accent-ink); font-weight: 700; }
+
+      /* ---------- モバイル用トップバー・ドロワー・トップへ戻る ---------- */
+      .m-topbar { display: none; }
+      .drawer, .drawer-backdrop, .to-top { display: none; }
+      @media (max-width: 860px) {
+        .catnav { display: none; }
+        .head-search { display: none; }
+        .head-main { padding: 12px 0 14px; }
+        .logo { flex-direction: column; align-items: flex-start; gap: 2px; }
+        .logo-name { white-space: nowrap; }
+        .foot-links { justify-content: center; padding: 0 4px; }
+        .m-topbar {
+          display: flex; position: sticky; top: 0; z-index: 60;
+          background: var(--surface); border-bottom: 2px solid var(--accent);
+          box-shadow: var(--shadow);
+        }
+        .m-topbtn {
+          flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px;
+          background: none; border: 0; color: var(--ink); cursor: pointer;
+          padding: 7px 4px 6px; font-size: 11px; font-weight: 700; min-height: 52px;
+        }
+        .m-topbtn svg { width: 24px; height: 24px; fill: currentColor; }
+        .m-topbtn:active { color: var(--accent-ink); }
+        .drawer-backdrop {
+          display: block; position: fixed; inset: 0; z-index: 70;
+          background: rgba(8, 2, 6, .6); opacity: 0; pointer-events: none;
+          transition: opacity .25s;
+        }
+        .drawer-backdrop.show { opacity: 1; pointer-events: auto; }
+        .drawer {
+          display: flex; flex-direction: column; position: fixed; top: 0; z-index: 80;
+          width: min(84vw, 320px); height: 100dvh;
+          background: var(--surface); color: var(--ink);
+          transition: transform .28s ease; overflow-y: auto;
+          box-shadow: 0 0 32px rgba(0, 0, 0, .5);
+        }
+        .drawer-left { left: 0; transform: translateX(-105%); border-right: 1px solid var(--line); }
+        .drawer-right { right: 0; transform: translateX(105%); border-left: 1px solid var(--line); }
+        .drawer.open { transform: translateX(0); }
+        body.drawer-open { overflow: hidden; }
+        .drawer-head {
+          display: flex; align-items: center; justify-content: space-between;
+          padding: 8px 8px 8px 16px; font-weight: 900; font-size: 15px;
+          border-bottom: 2px solid var(--accent); position: sticky; top: 0; background: var(--surface);
+        }
+        .drawer-close {
+          background: none; border: 0; color: var(--ink); font-size: 18px; cursor: pointer;
+          width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+        }
+        .drawer-body { padding: 14px 16px 24px; }
+        .drawer-sec {
+          font-size: 13px; font-weight: 900; margin: 20px 0 6px; color: var(--accent-ink);
+          display: flex; align-items: center; gap: 8px;
+        }
+        .drawer-sec:first-child { margin-top: 0; }
+        .drawer-sec::before { content: ""; width: 8px; height: 8px; background: var(--accent); flex: none; }
+        .drawer-cat {
+          width: 100%; display: flex; justify-content: space-between; align-items: center;
+          background: none; border: 0; border-bottom: 1px dotted var(--line);
+          padding: 12px 2px; cursor: pointer; color: var(--ink);
+          font-weight: 700; font-size: 15px; text-align: left; min-height: 48px;
+        }
+        .drawer-cat.active { color: var(--accent-ink); }
+        .drawer-cat .n { font-size: 12px; color: var(--ink-2); background: var(--chip); border-radius: 10px; padding: 0 8px; font-weight: 500; }
+        .drawer-links { display: grid; }
+        .drawer-links a {
+          color: var(--ink); text-decoration: none; font-weight: 500; font-size: 14.5px;
+          padding: 12px 2px; border-bottom: 1px dotted var(--line); min-height: 48px;
+          display: flex; align-items: center;
+        }
+        .drawer-links a:active { color: var(--accent-ink); }
+        .drawer-note { font-size: 12px; color: var(--ink-2); margin-top: 16px; }
+        .drawer-search { display: flex; gap: 6px; }
+        .drawer-search input {
+          flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 6px;
+          background: var(--surface-2); color: var(--ink); padding: 10px;
+        }
+        .drawer-search button {
+          background: var(--accent); color: var(--on-accent); border: 0; border-radius: 6px;
+          padding: 10px 16px; font-weight: 700; cursor: pointer;
+        }
+        .to-top {
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+          position: fixed; right: 14px; bottom: 18px; z-index: 65;
+          width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer;
+          background: var(--accent); color: var(--on-accent);
+          font-size: 10px; font-weight: 900; line-height: 1.1;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
+          opacity: 0; visibility: hidden; transform: translateY(8px);
+          transition: opacity .25s, transform .25s, visibility .25s;
+        }
+        .to-top svg { width: 20px; height: 20px; fill: currentColor; }
+        .to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+      }
     </style>
   </head>
   <body>
@@ -440,6 +534,19 @@
         </div>
       </div>
     </header>
+
+    <!-- モバイル用トップバー -->
+    <div class="m-topbar" role="navigation" aria-label="モバイルメニュー">
+      <button type="button" class="m-topbtn" id="mMenuBtn" aria-label="メニューを開く">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2.4H3zM3 10.8h18v2.4H3zM3 15.6h18V18H3z"/></svg><span>メニュー</span>
+      </button>
+      <button type="button" class="m-topbtn" id="mHomeBtn" aria-label="ホームへ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-2.6v9h-4.4v-6h-4v6H5.6v-9H3z"/></svg><span>ホームへ</span>
+      </button>
+      <button type="button" class="m-topbtn" id="mRankBtn" aria-label="検索と人気記事を開く">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3v16H4zM10.5 9h3v11h-3zM17 13h3v7h-3z"/></svg><span>検索＆人気記事</span>
+      </button>
+    </div>
 
     <!-- カテゴリナビ -->
     <nav class="catnav" aria-label="カテゴリ">
@@ -630,6 +737,41 @@
         </div>
       </div>
     </footer>
+
+    <!-- モバイル用ドロワー -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer drawer-left" id="drawerLeft" aria-label="メニュー">
+      <div class="drawer-head"><span>メニュー</span><button type="button" class="drawer-close" aria-label="閉じる">✕</button></div>
+      <div class="drawer-body">
+        <h3 class="drawer-sec">カテゴリ</h3>
+        <div id="drawerCats"></div>
+        <h3 class="drawer-sec">サイト案内</h3>
+        <nav class="drawer-links">
+          <a href="/about.html">サイトについて</a>
+          <a href="/privacy.html">プライバシーポリシー</a>
+          <a href="/faq.html">よくある質問</a>
+          <a href="/about.html">お問い合わせ</a>
+          <a href="/archive/">月別アーカイブ</a>
+          <a href="/rss/index.xml">RSS（全カテゴリ）</a>
+        </nav>
+        <p class="drawer-note">18歳未満の方は閲覧できません。</p>
+      </div>
+    </aside>
+    <aside class="drawer drawer-right" id="drawerRight" aria-label="検索と人気記事">
+      <div class="drawer-head"><span>検索＆人気記事</span><button type="button" class="drawer-close" aria-label="閉じる">✕</button></div>
+      <div class="drawer-body">
+        <form class="drawer-search" id="searchForm2" role="search">
+          <input type="search" id="searchInput2" placeholder="記事タイトルで検索" aria-label="記事タイトルで検索" />
+          <button type="submit">検索</button>
+        </form>
+        <h3 class="drawer-sec">人気記事ランキング</h3>
+        <div class="rank-tabs" id="rankTabs3"></div>
+        <ol class="rank-list" id="rankList3"></ol>
+      </div>
+    </aside>
+    <button type="button" class="to-top" id="toTopBtn" aria-label="トップへ戻る">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7h-4v7h-6v-7H5z"/></svg><span>TOP</span>
+    </button>
 
 <script>
 "use strict";
@@ -1746,7 +1888,7 @@ comments: [
         });
       }
       function renderRankTabs() {
-        ["rankTabs", "rankTabs2"].forEach(function (id) {
+        ["rankTabs", "rankTabs2", "rankTabs3"].forEach(function (id) {
           var box = $(id);
           if (!box) return;
           box.innerHTML = "";
@@ -1760,6 +1902,7 @@ comments: [
               renderRankTabs();
               renderRanking($("rankList"));
               renderRanking($("rankList2"));
+              renderRanking($("rankList3"));
             });
             box.appendChild(b);
           });
@@ -2038,6 +2181,67 @@ comments: [
         state.viewMode = "grid";
         renderList();
       });
+
+      /* ---------- モバイル用トップバー・ドロワー・トップへ戻る ---------- */
+      var drawerBackdrop = $("drawerBackdrop");
+      function closeDrawers() {
+        $("drawerLeft").classList.remove("open");
+        $("drawerRight").classList.remove("open");
+        drawerBackdrop.classList.remove("show");
+        document.body.classList.remove("drawer-open");
+      }
+      function openDrawer(which) {
+        closeDrawers();
+        if (which === "left") { renderDrawerCats(); $("drawerLeft").classList.add("open"); }
+        else { renderRanking($("rankList3")); $("drawerRight").classList.add("open"); }
+        drawerBackdrop.classList.add("show");
+        document.body.classList.add("drawer-open");
+      }
+      function renderDrawerCats() {
+        var box = $("drawerCats");
+        box.innerHTML = "";
+        CATEGORIES.forEach(function (c) {
+          var n = c.id === "all" ? ARTICLES.length : ARTICLES.filter(function (a) { return a.cat === c.id; }).length;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "drawer-cat" + (state.cat === c.id ? " active" : "");
+          b.innerHTML = "<span>" + esc(c.label) + '</span><span class="n">' + n + "件</span>";
+          b.addEventListener("click", function () { closeDrawers(); setCategory(c.id); });
+          box.appendChild(b);
+        });
+      }
+      $("mMenuBtn").addEventListener("click", function () { openDrawer("left"); });
+      $("mRankBtn").addEventListener("click", function () { openDrawer("right"); });
+      $("mHomeBtn").addEventListener("click", function () {
+        closeDrawers();
+        state.query = "";
+        $("searchInput").value = "";
+        setCategory("all");
+      });
+      drawerBackdrop.addEventListener("click", closeDrawers);
+      document.querySelectorAll(".drawer-close").forEach(function (b) {
+        b.addEventListener("click", closeDrawers);
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawers(); });
+      $("rankList3").addEventListener("click", function () { closeDrawers(); });
+      $("searchForm2").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.query = $("searchInput2").value.trim();
+        state.cat = "all";
+        state.tag = "";
+        state.shown = PAGE_SIZE;
+        closeDrawers();
+        renderCatNav();
+        showList();
+        renderList();
+        window.scrollTo({ top: 0 });
+      });
+      var toTopBtn = $("toTopBtn");
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 400) toTopBtn.classList.add("show");
+        else toTopBtn.classList.remove("show");
+      }, { passive: true });
+      toTopBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
       /* ---------- 初期描画 ---------- */
       (function init() {
