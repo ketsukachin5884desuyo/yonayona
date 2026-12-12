@@ -551,16 +551,15 @@
         }
         .to-top {
           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-          position: fixed; right: 14px; bottom: 18px; z-index: 65;
-          width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer;
-          background: var(--accent); color: var(--on-accent);
-          font-size: 10px; font-weight: 900; line-height: 1.1;
-          box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
-          opacity: 0; visibility: hidden; transform: translateY(8px);
-          transition: opacity .25s, transform .25s, visibility .25s;
+          position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: 65;
+          width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+          background: rgba(255, 63, 158, .55); color: #fff;
+          font-size: 9px; font-weight: 900; line-height: 1.1;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+          opacity: .9; visibility: visible;
         }
-        .to-top svg { width: 20px; height: 20px; fill: currentColor; }
-        .to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .to-top svg { width: 18px; height: 18px; fill: currentColor; }
+        .to-top.show { opacity: .9; visibility: visible; transform: translateY(-50%); }
       }
 
       /* ---------- アフィリエイト広告（DMM） ---------- */
