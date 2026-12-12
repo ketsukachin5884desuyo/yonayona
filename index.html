@@ -342,6 +342,36 @@
       .foot-links { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
       .foot-links span { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
+      /* ---------- ネオン文字広告 ---------- */
+      .neon-ad {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        margin: 12px 0 0; padding: 9px 12px; border-radius: 8px;
+        background: #1d0816; border: 1px solid #57183e;
+        box-shadow: inset 0 0 18px rgba(255, 63, 158, .18), 0 0 12px rgba(255, 63, 158, .12);
+        text-decoration: none; overflow: hidden;
+      }
+      .neon-ad .neon-pr {
+        flex: none; font-size: 10px; font-weight: 700; color: #ff8fc4;
+        border: 1px solid #ff3f9e; border-radius: 3px; padding: 0 5px;
+        text-shadow: 0 0 6px rgba(255, 63, 158, .9);
+      }
+      .neon-ad .neon-text {
+        font-size: 15px; font-weight: 900; letter-spacing: .04em; color: #ffd7ec;
+        text-shadow: 0 0 4px #ff3f9e, 0 0 10px #ff3f9e, 0 0 22px rgba(255, 63, 158, .75);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        transition: opacity .45s ease;
+        animation: neonFlicker 4.5s infinite;
+      }
+      @keyframes neonFlicker {
+        0%, 100% { opacity: 1; }
+        92% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; }
+        96% { opacity: .7; } 97% { opacity: 1; }
+      }
+      @media (max-width: 860px) {
+        .neon-ad { margin-top: 6px; padding: 8px 10px; }
+        .neon-ad .neon-text { font-size: 13.5px; }
+      }
+
       /* ---------- 新着フィード（アンテナ風・タイトル一覧） ---------- */
       .feed {
         background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
@@ -556,7 +586,7 @@
   <body>
 
     <!-- 年齢に関する注意文（文言のみ） -->
-    <div class="notice-bar">このサイトはアダルトな話題を扱うまとめサイトです。<b>18歳未満の方は閲覧できません。</b></div>
+    <div class="notice-bar">アダルトまとめサイト｜<b>18歳未満閲覧禁止</b></div>
 
     <!-- ヘッダー -->
     <header class="site-head">
@@ -564,6 +594,7 @@
       <div class="wrap">
         <div class="head-top">
           <span id="todayLabel">2026年11月24日（火）</span>
+          <span class="age-tag">18歳未満閲覧禁止</span>
         </div>
         <div class="head-main">
           <a class="logo" href="#" id="logoHome">
@@ -601,6 +632,7 @@
     <main class="wrap">
       <!-- 一覧ビュー -->
       <div id="listView">
+        <a class="neon-ad" id="neonAd" href="#" target="_blank" rel="noopener sponsored"><span class="neon-pr">PR</span><span class="neon-text" id="neonText"></span></a>
         <div class="feed" id="feedBox" aria-label="新着フィード"></div>
         <div class="layout">
           <div>
@@ -2331,6 +2363,40 @@ comments: [
             slides[i].classList.add("active");
           }, 5000);
         });
+      })();
+
+      /* ---------- ネオン文字広告（キャンペーン文言ローテーション） ---------- */
+      var NEON_ADS = [
+        { text: "年末年始50%OFFセール開催中！", until: "2027-01-22",
+          url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo%2Edmm%2Eco%2Ejp%2Ffeature%2Fhalf%2F&af_id=erokatsucom-005&ch=banner&ch_id=2248_text" },
+        { text: "冬の同人祭 開催中！", until: "2026-12-18",
+          url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww%2Edmm%2Eco%2Ejp%2Fdc%2Fdoujin%2F-%2Flist%2F%3D%2Farticle%3Dcampaign%2Fid%3D399441%2F&af_id=erokatsucom-005&ch=banner&ch_id=2247_text" },
+        { text: "DMMブックス WINTER SALE！", until: "2026-12-21",
+          url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fbook%2Edmm%2Eco%2Ejp%2Fbook%2Ffeature%2Fsupersale%2F&af_id=erokatsucom-005&ch=banner&ch_id=2228_text" },
+        { text: "FANZA動画 人気作品はこちら", until: null,
+          url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww%2Edmm%2Eco%2Ejp%2Fdigital%2Fvideoa%2F&af_id=erokatsucom-005&ch=banner&ch_id=67_text" }
+      ];
+      (function () {
+        var adEl = document.getElementById("neonAd");
+        var textEl = document.getElementById("neonText");
+        if (!adEl || !textEl) return;
+        var now = new Date();
+        var ads = NEON_ADS.filter(function (a) { return !a.until || now <= new Date(a.until + "T23:59:59+09:00"); });
+        if (!ads.length) { adEl.style.display = "none"; return; }
+        var idx = 0;
+        function show() {
+          textEl.style.opacity = "0";
+          setTimeout(function () {
+            textEl.textContent = ads[idx].text;
+            adEl.href = ads[idx].url;
+            textEl.style.opacity = "1";
+          }, 450);
+        }
+        textEl.textContent = ads[0].text;
+        adEl.href = ads[0].url;
+        if (ads.length > 1) {
+          setInterval(function () { if (document.hidden) return; idx = (idx + 1) % ads.length; show(); }, 5000);
+        }
       })();
 
       /* ---------- 初期描画 ---------- */
