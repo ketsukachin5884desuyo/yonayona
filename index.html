@@ -367,6 +367,7 @@
         92% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; }
         96% { opacity: .7; } 97% { opacity: 1; }
       }
+      #articleBox .neon-ad { margin: 0 0 14px; }
       @media (max-width: 860px) {
         .neon-ad { margin-top: 6px; padding: 8px 10px; }
         .neon-ad .neon-text { font-size: 13.5px; }
@@ -2219,6 +2220,7 @@ comments: [
             "出典（サンプル）：5ch <b>" + esc(a.board) + "</b>『" + esc(a.thread) +
             "』／実運用では元スレへのリンクをここに明記します。この記事はレイアウト確認用のサンプル記事です。実在のスレッドではありません。") + "</div>" +
           (a.topic ? '<div class="article-topic"><span class="topic-label">お題</span>' + resBodyHtml(a.topic.body) + "</div>" : "") +
+          neonAdHtml() +
           resHtml +
           worksHtml(a) +
           '<div class="share-row"><a class="hatena-btn" href="https://b.hatena.ne.jp/entry/s/yonayona.x.fc2.com/%23article-' + a.id + '" target="_blank" rel="noopener"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="はてなブックマーク" width="20" height="20" /> はてなブックマークで共有</a></div>' +
@@ -2230,6 +2232,7 @@ comments: [
           '<button class="c-submit" id="cSubmit" type="button">コメントを投稿</button>' +
           '<p class="c-msg" id="cMsg"></p></div></section>';
         bindTags($("articleBox"));
+        initNeonAds($("articleBox"));
         loadComments(a.id);
         var sub = $("cSubmit");
         if (sub) sub.addEventListener("click", function () { submitComment(a.id); });
@@ -2457,28 +2460,35 @@ comments: [
         { text: "FANZA動画 人気作品はこちら", until: null,
           url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww%2Edmm%2Eco%2Ejp%2Fdigital%2Fvideoa%2F&af_id=erokatsucom-005&ch=banner&ch_id=67_text" }
       ];
-      (function () {
-        var adEl = document.getElementById("neonAd");
-        var textEl = document.getElementById("neonText");
-        if (!adEl || !textEl) return;
+      function neonAdHtml() {
+        return '<a class="neon-ad" href="#" target="_blank" rel="noopener sponsored"><span class="neon-pr">PR</span><span class="neon-text"></span></a>';
+      }
+      function initNeonAds(root) {
         var now = new Date();
         var ads = NEON_ADS.filter(function (a) { return !a.until || now <= new Date(a.until + "T23:59:59+09:00"); });
-        if (!ads.length) { adEl.style.display = "none"; return; }
-        var idx = 0;
-        function show() {
-          textEl.style.opacity = "0";
-          setTimeout(function () {
-            textEl.textContent = ads[idx].text;
-            adEl.href = ads[idx].url;
-            textEl.style.opacity = "1";
-          }, 450);
-        }
-        textEl.textContent = ads[0].text;
-        adEl.href = ads[0].url;
-        if (ads.length > 1) {
-          setInterval(function () { if (document.hidden) return; idx = (idx + 1) % ads.length; show(); }, 5000);
-        }
-      })();
+        (root || document).querySelectorAll(".neon-ad").forEach(function (adEl) {
+          if (adEl.dataset.neonInit) return;
+          adEl.dataset.neonInit = "1";
+          var textEl = adEl.querySelector(".neon-text");
+          if (!ads.length) { adEl.style.display = "none"; return; }
+          var idx = Math.floor(Math.random() * ads.length);
+          textEl.textContent = ads[idx].text;
+          adEl.href = ads[idx].url;
+          if (ads.length > 1) {
+            setInterval(function () {
+              if (document.hidden || !document.contains(adEl)) return;
+              idx = (idx + 1) % ads.length;
+              textEl.style.opacity = "0";
+              setTimeout(function () {
+                textEl.textContent = ads[idx].text;
+                adEl.href = ads[idx].url;
+                textEl.style.opacity = "1";
+              }, 450);
+            }, 5000);
+          }
+        });
+      }
+      initNeonAds(document);
 
       /* ---------- 初期描画 ---------- */
       (function init() {
