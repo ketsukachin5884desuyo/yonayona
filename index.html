@@ -345,7 +345,8 @@
       /* ---------- ネオン文字広告 ---------- */
       .neon-ad {
         display: flex; align-items: center; justify-content: flex-start; gap: 10px;
-        margin: 12px 0 0; padding: 9px 12px; border-radius: 8px;
+        width: min(100%, 640px); height: 40px; box-sizing: border-box;
+        margin: 12px auto 0; padding: 0 12px; border-radius: 8px;
         background: #1d0816; border: 1px solid #57183e;
         box-shadow: inset 0 0 18px rgba(255, 63, 158, .18), 0 0 12px rgba(255, 63, 158, .12);
         text-decoration: none; overflow: hidden;
@@ -376,9 +377,9 @@
         92% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; }
         96% { opacity: .7; } 97% { opacity: 1; }
       }
-      #articleBox .neon-ad { margin: 0 0 14px; }
+      #articleBox .neon-ad { margin: 0 auto 14px; }
       @media (max-width: 860px) {
-        .neon-ad { margin-top: 6px; padding: 8px 10px; }
+        .neon-ad { margin-top: 6px; padding: 0 10px; }
         .neon-ad .neon-text { font-size: 13.5px; }
       }
 
