@@ -556,7 +556,8 @@
           background: rgba(255, 63, 158, .55); color: #fff;
           font-size: 9px; font-weight: 900; line-height: 1.1;
           box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
-          opacity: .9; visibility: visible;
+          opacity: 0; visibility: hidden;
+          transition: opacity .25s, visibility .25s;
         }
         .to-top svg { width: 18px; height: 18px; fill: currentColor; }
         .to-top.show { opacity: .9; visibility: visible; transform: translateY(-50%); }
@@ -2426,7 +2427,12 @@ comments: [
       });
       var toTopBtn = $("toTopBtn");
       window.addEventListener("scroll", function () {
-        if (window.scrollY > 400) toTopBtn.classList.add("show");
+        var threshold = 500;
+        var topicEl = document.querySelector("#articleBox .article-topic");
+        if (topicEl && topicEl.offsetParent !== null) {
+          threshold = topicEl.getBoundingClientRect().bottom + window.scrollY - 80;
+        }
+        if (window.scrollY > threshold) toTopBtn.classList.add("show");
         else toTopBtn.classList.remove("show");
       }, { passive: true });
       toTopBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
