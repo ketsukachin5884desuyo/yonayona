@@ -2492,17 +2492,22 @@ comments: [
               textEl.style.color = ads[idx].color;
               textEl.style.textShadow = "0 0 4px #ff3f9e, 0 0 10px #ff3f9e, 0 0 22px rgba(255, 63, 158, .75)";
             }
-            textEl.style.animation = "none";
-            void textEl.offsetWidth;
             var from = scrollEl.clientWidth;
-            var dur = Math.max(8, (from + textEl.scrollWidth) / 70);
-            textEl.style.setProperty("--neon-from", from + "px");
-            textEl.style.animation = "neonScroll " + dur + "s linear 1";
+            var stop = Math.min(0, scrollEl.clientWidth - textEl.scrollWidth);
+            var scrollMs = Math.max(2500, (from - stop) / 70 * 1000);
+            var holdMs = 3000, fadeMs = 500;
+            var total = scrollMs + holdMs + fadeMs;
+            var anim = textEl.animate([
+              { transform: "translateX(" + from + "px)", opacity: 1, offset: 0 },
+              { transform: "translateX(" + stop + "px)", opacity: 1, offset: scrollMs / total },
+              { transform: "translateX(" + stop + "px)", opacity: 1, offset: (scrollMs + holdMs) / total },
+              { transform: "translateX(" + stop + "px)", opacity: 0, offset: 1 }
+            ], { duration: total, easing: "linear", fill: "forwards" });
+            anim.onfinish = function () {
+              idx = (idx + 1) % ads.length;
+              setTimeout(play, 400);
+            };
           }
-          textEl.addEventListener("animationend", function () {
-            idx = (idx + 1) % ads.length;
-            setTimeout(play, 1200);
-          });
           play();
         });
       }
