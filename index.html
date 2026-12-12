@@ -2493,7 +2493,10 @@ comments: [
               textEl.style.textShadow = "0 0 4px #ff3f9e, 0 0 10px #ff3f9e, 0 0 22px rgba(255, 63, 158, .75)";
             }
             var from = scrollEl.clientWidth;
-            var stop = Math.min(0, scrollEl.clientWidth - textEl.scrollWidth);
+            var inset = 28;
+            var stop = textEl.scrollWidth <= scrollEl.clientWidth - inset * 2
+              ? inset
+              : scrollEl.clientWidth - textEl.scrollWidth - inset;
             var scrollMs = Math.max(2500, (from - stop) / 70 * 1000);
             var holdMs = 3000, fadeMs = 500;
             var total = scrollMs + holdMs + fadeMs;
