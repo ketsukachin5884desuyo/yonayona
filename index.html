@@ -2462,13 +2462,13 @@ comments: [
 
       /* ---------- ネオン文字広告（左スクロール、公式表記の割引文言） ---------- */
       var NEON_ADS = [
-        { text: "対象作品50%OFF！FANZA動画 年末年始キャンペーン開催中！", until: "2027-01-22",
+        { color: "#ffd7ec", text: "対象作品50%OFF！FANZA動画 年末年始キャンペーン開催中！", until: "2027-01-22",
           url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo%2Edmm%2Eco%2Ejp%2Ffeature%2Fhalf%2F&af_id=erokatsucom-005&ch=banner&ch_id=2248_text" },
-        { text: "MAX 99%OFF！冬の同人祭 10円セール第3弾開催中！", until: "2026-12-18",
+        { color: "#ffb3d9", text: "MAX 99%OFF！冬の同人祭 10円セール第3弾開催中！", until: "2026-12-18",
           url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww%2Edmm%2Eco%2Ejp%2Fdc%2Fdoujin%2F-%2Flist%2F%3D%2Farticle%3Dcampaign%2Fid%3D399441%2F&af_id=erokatsucom-005&ch=banner&ch_id=2247_text" },
-        { text: "最大80%OFF！FANZAブックス WINTER SALE開催中！", until: "2027-01-21",
+        { color: "#ffe9f4", text: "最大80%OFF！FANZAブックス WINTER SALE開催中！", until: "2027-01-21",
           url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fbook%2Edmm%2Eco%2Ejp%2Fbook%2Ffeature%2Fsupersale%2F&af_id=erokatsucom-005&ch=banner&ch_id=2228_text" },
-        { text: "FANZA動画 人気作品はこちら", until: null,
+        { color: "#ff9ecb", text: "FANZA動画 人気作品はこちら", until: null,
           url: "https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww%2Edmm%2Eco%2Ejp%2Fdigital%2Fvideoa%2F&af_id=erokatsucom-005&ch=banner&ch_id=67_text" }
       ];
       function neonAdHtml() {
@@ -2488,6 +2488,10 @@ comments: [
             if (!document.contains(adEl)) return;
             textEl.textContent = ads[idx].text;
             adEl.href = ads[idx].url;
+            if (ads[idx].color) {
+              textEl.style.color = ads[idx].color;
+              textEl.style.textShadow = "0 0 4px #ff3f9e, 0 0 10px #ff3f9e, 0 0 22px rgba(255, 63, 158, .75)";
+            }
             textEl.style.animation = "none";
             void textEl.offsetWidth;
             var from = scrollEl.clientWidth;
