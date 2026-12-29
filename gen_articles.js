@@ -31,15 +31,24 @@ function worksHtml(a) {
     "</div></section>";
 }
 
+const inArticleAdHtml = '<div class="ad-banner ad-inarticle"><div class="ad-label">PR</div><div class="ad-rotator ad-rotator-inarticle">' +
+  '<div class="ad-slide" data-expires="2027-01-22T09:59:00+09:00"><a href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo%2Edmm%2Eco%2Ejp%2Ffeature%2Fhalf%2F&amp;af_id=erokatsucom-005&amp;ch=banner&amp;ch_id=2248_640_100" target="_blank" rel="sponsored noopener"><img src="/assets/banner-2248-640x100.gif" alt="年末年始50%OFFキャンペーン" width="640" height="100" loading="lazy" /></a></div>' +
+  '<div class="ad-slide" data-expires="2027-01-04T11:59:00+09:00"><a href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww%2Edmm%2Eco%2Ejp%2Fdc%2Fdoujin%2F-%2Flist%2F%3D%2Farticle%3Dcampaign%2Fid%3D399507%2F&amp;af_id=erokatsucom-005&amp;ch=banner&amp;ch_id=2253_640_100" target="_blank" rel="sponsored noopener"><img src="/assets/banner-2253-640x100.jpg" alt="FANZA冬の同人祭 ゲーム300円キャンペーン第3弾" width="640" height="100" loading="lazy" /></a></div>' +
+  "</div></div>";
+
 function page(a, idx) {
   const url = BASE + "/article/" + a.id + ".html";
+  const resTotal = a.comments.filter(c => !c.h).length;
+  let resSeen = 0;
   const resHtml = a.comments.map((c, i) => {
     if (c.h) return '<div class="res-block-h">' + esc(c.h) + "</div>";
+    resSeen++;
     const head = '<span class="res-num">' + (c.n || (i + 1)) + '</span><span class="res-name">' +
       (c.id ? "名無しさん" : (c.op ? "名無しさん＠スレ主" : "名無しさん＠夜の住人")) + "</span>" +
       (c.id ? '<span class="op-tag">ID: ' + esc(c.id) + "</span>" : (c.op ? '<span class="op-tag">スレ主</span>' : "")) +
       "<span>" + esc(c.date || a.date) + "</span>";
-    return '<div class="res' + (c.op ? " op" : "") + '"><div class="res-head">' + head + '</div><div class="res-body">' + resBody(c.body) + "</div></div>";
+    const adAfter = (resSeen === 8 && resTotal > 8) || (resSeen === 16 && resTotal >= 20) ? inArticleAdHtml : "";
+    return '<div class="res' + (c.op ? " op" : "") + '"><div class="res-head">' + head + '</div><div class="res-body">' + resBody(c.body) + "</div></div>" + adAfter;
   }).join("\n");
   const tags = (TAGS[a.id] || []).map(t => '<span class="tag-chip">#' + esc(t) + "</span>").join("");
   const prev = ARTICLES[idx - 1], next = ARTICLES[idx + 1];
