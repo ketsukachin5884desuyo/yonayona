@@ -2160,7 +2160,7 @@ comments: [
       function renderFeed() {
         var items = ARTICLES.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 6);
         var box = $("feedBox");
-        box.innerHTML = '<div class="feed-head"><span class="live">速報</span>新着フィード<span class="feed-note">最新記事</span></div><ul>' +
+        box.innerHTML = '<div class="feed-head"><span class="live">速報</span>新着フィード</div><ul>' +
           items.map(function (a) {
             var parts = a.date.split(" ");
             var t = parts[0].slice(5) + " " + parts[1];
