@@ -287,6 +287,7 @@
       .res-num { font-weight: 900; color: var(--accent-ink); font-size: 13px; }
       .res-name { color: var(--name); font-weight: 700; }
       .op-tag { background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-weight: 700; border-radius: 3px; padding: 0 5px; }
+      .id-tag { color: var(--muted); font-size: 10.5px; }
       .res-body { margin-top: 4px; font-size: 15.5px; overflow-wrap: anywhere; white-space: pre-line; }
       .res-body .anchor { color: var(--accent-ink); font-weight: 700; }
       .res-block-h { margin: 18px 0 4px; font-size: 15px; font-weight: 900; color: var(--ink); border-left: 4px solid var(--accent); padding: 4px 0 4px 10px; }
@@ -2284,13 +2285,16 @@ comments: [
         state.articleId = id;
         try { history.replaceState(null, "", "#article-" + id); } catch (e) {}
         var resTotal = a.comments.filter(function (c) { return !c.h; }).length;
+        var idCounts = {};
+        a.comments.forEach(function (c) { if (c.id) idCounts[c.id] = (idCounts[c.id] || 0) + 1; });
+        var topicId = a.topic && a.topic.id;
         var resSeen = 0;
         var resHtml = a.comments.map(function (c, i) {
           if (c.h) return '<div class="res-block-h">' + esc(c.h) + "</div>";
           resSeen++;
           var head = '<span class="res-num">' + (c.n || (i + 1)) + "</span>" +
             '<span class="res-name">' + (c.id ? "名無しさん" : (c.op ? "名無しさん＠スレ主" : "名無しさん＠夜の住人")) + "</span>" +
-            (c.id ? '<span class="op-tag">ID: ' + c.id + "</span>" : (c.op ? '<span class="op-tag">スレ主</span>' : "")) +
+            (c.id ? '<span class="' + ((c.op || c.id === topicId || idCounts[c.id] >= 2) ? "op-tag" : "id-tag") + '">ID: ' + c.id + "</span>" : (c.op ? '<span class="op-tag">スレ主</span>' : "")) +
             "<span>" + esc(c.date || a.date) + "</span>" + (a.source ? "" : "<span>ID:sample" + (1000 + i * 37) + "</span>");
           var adAfter = (resSeen === 8 && resTotal > 8) || (resSeen === 16 && resTotal >= 20) ? inArticleAdHtml() : "";
           return '<div class="res' + (c.op ? " op" : "") + '"><div class="res-head">' + head +
